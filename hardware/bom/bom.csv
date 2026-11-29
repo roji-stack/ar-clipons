@@ -1,0 +1,11 @@
+item,part,qty,unit_cost_cad,line_total_cad,supplier,source_url,interface_power,notes
+Display glasses (donor optics),Used/refurbished XREAL Air gen 1 (NR-7100RGL),1,290.00,290.00,Best Buy Marketplace refurb / Kijiji,https://www.bestbuy.ca/en-ca/product/refurbished-good-xreal-air-nreal-ar-vr-smart-glasses-black-nr-7100rgl/19789826,"USB-C DP Alt sink, 1080p/eye, phone VBUS",Budgeted at top of used range (150-290)
+Global-shutter camera,"Arducam B0332 OV9281 1MP mono UVC, 70deg M12, ext trigger",1,120.00,120.00,Arducam (US$49.99),https://www.arducam.com/product/arducam-100fps-global-shutter-usb-camera-board-1mp-720p-ov9281-uvc-webcam-module-with-low-distortion-m12-lens-without-microphones-for-computer-laptop-android-device-and-raspberry-pi/,"USB 2.0 UVC, 5 V, max 200 mA, XVS trigger","Includes FX, shipping, duty"
+Sync IMU,Adafruit LSM6DSOX 6-DoF breakout (#4438),1,17.41,17.41,DigiKey CA 1528-4438-ND,https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4438/11497501,"3.3 V logic, SPI/I2C, INT1 data-ready",Replaces ICM-42688-P (breakouts CA$88+ during shortage)
+Sync MCU,Seeed XIAO RP2040 (102010428),1,7.05,7.05,DigiKey CA 1597-102010428-ND,https://www.digikey.ca/en/products/detail/seeed-technology-co-ltd/102010428/14672129,"3.3 V GPIO, USB FS (TinyUSB)",
+DigiKey shipping,Flat rate under CA$100,1,8.00,8.00,DigiKey CA,https://www.digikey.ca/en/maker/platforms/r/rp2040,,
+USB 2.0 hub board,"FE1.1S 4-port USB 2.0 module, 5 V",1,12.00,12.00,AliExpress,https://www.aliexpress.com/item/1005009280138388.html,"USB 2.0 HS, 5 V",Only D+/D- pass through hub
+USB-C pass-through breakouts,24-pin USB-C male + female test boards,1,25.00,25.00,Newegg,https://www.newegg.com/p/299-004X-00025,"Pass DP lanes, CC, SBU unchanged",Highest-risk part; budget allows a spare
+Video/data cable,"1 m right-angle USB-C, 10 Gbps, 4K60 DP Alt",1,25.00,25.00,Newegg.ca,https://www.newegg.ca/p/0S8-04J2-003R7,DP Alt + USB 2.0 + VBUS,Must be video-rated
+Clip hardware,"N52 6x2 mm magnets, adhesive steel shims, PETG",1,40.00,40.00,JC Magnetics + campus printer,https://www.jc-magnetics.com/6mmx2mm-magnet-disc-N52,,
+Wiring and fasteners,"30 AWG wire, headers, M2 screws, heat-set inserts",1,20.00,20.00,Amazon.ca / DigiKey,,,Link added when ordered

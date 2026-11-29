@@ -1,0 +1,23 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
+.cxx/
+.externalNativeBuild/
+
+# Firmware
+firmware/**/build/
+
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+
+# Python / misc
+__pycache__/
+.venv/
+.DS_Store
