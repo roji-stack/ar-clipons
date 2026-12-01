@@ -2,6 +2,7 @@ package io.github.rojistack.arclipons
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.hardware.display.DisplayManager
@@ -9,7 +10,6 @@ import android.opengl.GLSurfaceView
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.GestureDetector
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.WindowInsets
@@ -21,15 +21,17 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.google.ar.core.exceptions.UnavailableException
+import io.github.rojistack.arclipons.apps.AppHost
+import io.github.rojistack.arclipons.apps.AppPicker
 import io.github.rojistack.arclipons.display.MonoPhoneTarget
 import io.github.rojistack.arclipons.display.SbsStereoTarget
 import io.github.rojistack.arclipons.pose.ArCorePoseProvider
-import kotlin.math.exp
 
 class MainActivity : Activity() {
 
     private lateinit var glView: GLSurfaceView
     private lateinit var arPose: ArCorePoseProvider
+    private lateinit var appHost: AppHost
     private lateinit var renderer: SceneRenderer
     private lateinit var statusView: TextView
     private lateinit var modeButton: Button
@@ -39,12 +41,14 @@ class MainActivity : Activity() {
     private var stereo = false
 
     private val ui = Handler(Looper.getMainLooper())
-    private var lastTouchY = 0f
+    private var multiTouch = false
+    private var multiTouchStart = 0L
 
     private val statusTick = object : Runnable {
         override fun run() {
             val s = renderer.stats
-            statusView.text = "%.0f fps · %s · %d windows".format(s.fps, s.poseStatus, s.windowCount)
+            statusView.text = "%.0f fps · %s · %d windows · apps %d live / %d paused"
+                .format(s.fps, s.poseStatus, s.windowCount, s.appsLive, s.appsPaused)
             ui.postDelayed(this, 500)
         }
     }
@@ -62,8 +66,9 @@ class MainActivity : Activity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         arPose = ArCorePoseProvider(this)
+        appHost = AppHost(packageName).apply { onError = ::showAppHostError }
         mono = MonoPhoneTarget { arPose.cameraProjection() }
-        renderer = SceneRenderer(arPose, mono) { display?.rotation ?: 0 }
+        renderer = SceneRenderer(arPose, mono, { display?.rotation ?: 0 }, appHost)
 
         glView = GLSurfaceView(this).apply {
             preserveEGLContextOnPause = true
@@ -75,10 +80,12 @@ class MainActivity : Activity() {
         setupTouch()
 
         modeButton = button("Mode: mono") { toggleMode() }
-        val addButton = button("+ Window") { glView.queueEvent { renderer.windows.onTap() } }
+        val appButton = button("+ App") { openAppPicker() }
+        val backButton = button("Back") { glView.queueEvent { renderer.windows.backInGazed() } }
+        val closeButton = button("Close") { glView.queueEvent { renderer.windows.closeGazed() } }
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            addView(modeButton); addView(addButton)
+            addView(modeButton); addView(appButton); addView(backButton); addView(closeButton)
         }
         statusView = TextView(this).apply {
             setTextColor(Color.WHITE); setShadowLayer(4f, 0f, 0f, Color.BLACK); textSize = 13f
@@ -113,12 +120,16 @@ class MainActivity : Activity() {
             return
         }
         glView.onResume()
+        appHost.resumeAll()
+        glView.queueEvent { renderer.windows.setAppsSuspended(false) }
         ui.post(statusTick)
     }
 
     override fun onPause() {
         super.onPause()
         ui.removeCallbacks(statusTick)
+        appHost.suspendAll()   // turn app displays off while we're in the background
+        glView.queueEvent { renderer.windows.setAppsSuspended(true) }
         glView.onPause()
         arPose.pause()
     }
@@ -126,6 +137,7 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         getSystemService(DisplayManager::class.java).unregisterDisplayListener(displayListener)
         arPose.close()
+        appHost.close()
         super.onDestroy()
     }
 
@@ -150,36 +162,64 @@ class MainActivity : Activity() {
         modeButton.text = if (stereo) "Mode: SBS" else "Mode: mono"
     }
 
+    /** Raw touches go to the window manager on the GL thread; it decides tap/scroll/grab per window. */
     private fun setupTouch() {
-        val gestures = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
-            override fun onDown(e: MotionEvent) = true
-            override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
-                glView.queueEvent { renderer.windows.onTap() }; return true
-            }
-            override fun onDoubleTap(e: MotionEvent): Boolean {
-                glView.queueEvent { renderer.windows.onDoubleTap() }; return true
-            }
-        })
         glView.setOnTouchListener { v, ev ->
-            gestures.onTouchEvent(ev)
+            val x = ev.x
+            val y = ev.y
+            val t = ev.eventTime
+            val wm = renderer.windows
             when (ev.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
-                    lastTouchY = ev.y
-                    glView.queueEvent { renderer.windows.onPress() }
+                    multiTouch = false
+                    glView.queueEvent { wm.onTouchDown(x, y, t) }
                 }
-                MotionEvent.ACTION_MOVE -> {
-                    val dy = ev.y - lastTouchY
-                    lastTouchY = ev.y
-                    val factor = exp(-dy * PUSH_PULL_PER_PX)   // swipe up = push away
-                    glView.queueEvent { renderer.windows.onPushPull(factor) }
+                MotionEvent.ACTION_POINTER_DOWN -> if (!multiTouch) {
+                    // Second finger: abandon the one-finger gesture; a quick two-finger tap = Back.
+                    multiTouch = true
+                    multiTouchStart = t
+                    glView.queueEvent { wm.onTouchUp(t, cancel = true) }
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    glView.queueEvent { renderer.windows.onRelease() }
-                    if (ev.actionMasked == MotionEvent.ACTION_UP) v.performClick()
+                MotionEvent.ACTION_MOVE -> if (!multiTouch) glView.queueEvent { wm.onTouchMove(x, y, t) }
+                MotionEvent.ACTION_UP -> {
+                    if (multiTouch) {
+                        if (t - multiTouchStart < TWO_FINGER_TAP_MS) glView.queueEvent { wm.backInGazed() }
+                    } else {
+                        glView.queueEvent { wm.onTouchUp(t, cancel = false) }
+                    }
+                    v.performClick()
                 }
+                MotionEvent.ACTION_CANCEL -> glView.queueEvent { wm.onTouchUp(t, cancel = true) }
             }
             true
         }
+    }
+
+    private fun openAppPicker() {
+        appHost.connect {
+            AppPicker.show(this) { component, label ->
+                glView.queueEvent { renderer.windows.spawnApp(component, label) }
+            }
+        }
+    }
+
+    private fun showAppHostError(message: String, needsSetup: Boolean) {
+        if (!needsSetup) {
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle(message)
+            .setMessage(
+                "App windows need Shizuku (free) for adb-level access:\n\n" +
+                    "1. Install Shizuku from the Play Store.\n" +
+                    "2. Settings > Developer options > turn on Wireless debugging (on Wi-Fi).\n" +
+                    "3. Open Shizuku > Start (via Wireless debugging) and follow its pairing steps.\n" +
+                    "4. Come back and press + App again, then allow AR Clip-ons.\n\n" +
+                    "After a phone reboot, open Shizuku and press Start again."
+            )
+            .setPositiveButton("OK", null)
+            .show()
     }
 
     private fun button(label: String, onClick: () -> Unit) = Button(this).apply {
@@ -198,6 +238,6 @@ class MainActivity : Activity() {
 
     private companion object {
         const val REQ_CAMERA = 1
-        const val PUSH_PULL_PER_PX = 0.003f
+        const val TWO_FINGER_TAP_MS = 350L
     }
 }

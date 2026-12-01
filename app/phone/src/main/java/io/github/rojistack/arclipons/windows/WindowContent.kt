@@ -11,8 +11,7 @@ import java.util.Locale
 
 /**
  * What a virtual window shows. Content is drawn with Android Canvas into a bitmap, which is
- * uploaded as a GL texture whenever [needsRedraw] says so. Good enough for Stage 0; real app
- * mirroring (VirtualDisplay -> SurfaceTexture) can replace this later.
+ * uploaded as a GL texture whenever [needsRedraw] says so. Real apps use [AppWindow] instead.
  */
 abstract class WindowContent(val title: String) {
     abstract fun needsRedraw(nowMs: Long): Boolean
@@ -80,6 +79,8 @@ class FrameStats {
     @Volatile var poseStatus = ""
     @Volatile var mode = ""
     @Volatile var windowCount = 0
+    @Volatile var appsLive = 0
+    @Volatile var appsPaused = 0
     @Volatile var x = 0f
     @Volatile var y = 0f
     @Volatile var z = 0f
@@ -103,5 +104,6 @@ class FrameStats {
         "mode    $mode",
         "head    %+.2f %+.2f %+.2f m".format(x, y, z),
         "windows $windowCount",
+        "apps    $appsLive live, $appsPaused paused",
     )
 }

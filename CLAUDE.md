@@ -31,7 +31,8 @@ low-cost, magnetic clip-on AR glasses prototype.
 - Budget: CA$564.46 parts + HST = CA$637.84 (target < CA$650). BoM: `hardware/bom/bom.csv`.
 
 ## Build stages (see docs/roadmap.md)
-0. **Phone-only app** (CA$0) — ARCore-pinned windows, window manager, SBS stereo, `PoseProvider` + `DisplayTarget` interfaces. ← *in progress*
+0. **Phone-only app** (CA$0) — ARCore-pinned windows, window manager, SBS stereo, `PoseProvider` + `DisplayTarget` interfaces. Works on the Pixel 9a.
+0.5 **App windows** (CA$0) — real apps on Shizuku-created virtual displays, gaze-cursor input, pause out-of-view/idle apps. ← *in progress*
 1. External display out over USB-C (Presentation / secondary display, SBS).
 2. USB head tracker: RP2040 + LSM6DSOX streaming over USB → 3DoF `PoseProvider`.
 3. Camera + IMU sync; VIO on a PC first, then on Android (NDK) → 6DoF `PoseProvider`.
@@ -50,7 +51,8 @@ low-cost, magnetic clip-on AR glasses prototype.
   - `pose/` `PoseProvider`, `HeadPose`, `ArCorePoseProvider` (Stage 0 stand-in for VIO)
   - `display/` `DisplayTarget`, `MonoPhoneTarget`, `SbsStereoTarget`
   - `windows/` `WindowManager` (gaze highlight, grab/carry, spawn/close), `WindowContent` types
-  - `gl/` shaders, quad + camera-background renderers
+  - `apps/` `AppHost` (Shizuku client), `AppHostService` (runs as adb shell: virtual displays, input injection), `AppPicker`
+  - `gl/` shaders, quad (2D + external OES, grey-out, cursor) + camera-background renderers
 - `firmware/sync-mcu/` — RP2040 firmware (not started). Pinout in `docs/architecture.md`.
 - `hardware/` — BoM, CAD, electronics. CERN-OHL-S-2.0.
 - `docs/` — architecture, roadmap, test log. CC BY-SA 4.0.
@@ -69,4 +71,7 @@ Needs JDK 17+ and the Android SDK (platform 35, build-tools 35). Android Studio 
   (`android.opengl.Matrix`).
 - Everything GL runs on the GLSurfaceView thread; UI input is forwarded with `glView.queueEvent {}`.
 - New pose sources implement `PoseProvider`; new outputs implement `DisplayTarget`. Keep the renderer agnostic.
+- Productivity device: only pay for what the user looks at. Cull out-of-view windows; pause (detach the
+  virtual display surface of) app windows that are out of view or idle.
+- `AppHostService` runs in another process as uid 2000: never reference app-process singletons from it.
 - Record measured results against the success criteria in `docs/roadmap.md` → Test log.

@@ -6,11 +6,28 @@
     <uses-feature android:name="android.hardware.camera.ar" android:required="true" />
     <uses-feature android:glEsVersion="0x00030000" android:required="true" />
 
+    <!-- App windows: list launchable apps for the picker. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:label="AR Clip-ons"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen">
 
         <meta-data android:name="com.google.ar.core" android:value="required" />
+
+        <!-- Shizuku hands its binder to us through this provider. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <activity
             android:name=".MainActivity"

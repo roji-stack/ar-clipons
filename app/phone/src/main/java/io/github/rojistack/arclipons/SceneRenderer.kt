@@ -2,6 +2,7 @@ package io.github.rojistack.arclipons
 
 import android.opengl.GLES30
 import android.opengl.GLSurfaceView
+import io.github.rojistack.arclipons.apps.AppHost
 import io.github.rojistack.arclipons.display.DisplayTarget
 import io.github.rojistack.arclipons.gl.QuadRenderer
 import io.github.rojistack.arclipons.pose.PassthroughSource
@@ -16,12 +17,13 @@ class SceneRenderer(
     private val poseProvider: PoseProvider,
     initialTarget: DisplayTarget,
     private val displayRotation: () -> Int,
+    appHost: AppHost,
 ) : GLSurfaceView.Renderer {
 
     /** Only change on the GL thread (use queueEvent). */
     var target: DisplayTarget = initialTarget
     val stats = FrameStats()
-    val windows = WindowManager(stats)
+    val windows = WindowManager(stats, appHost)
     private val quad = QuadRenderer()
     private var width = 1
     private var height = 1
