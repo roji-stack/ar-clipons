@@ -21,3 +21,4 @@ fp-info-cache
 __pycache__/
 .venv/
 .DS_Store
+.kotlin/
