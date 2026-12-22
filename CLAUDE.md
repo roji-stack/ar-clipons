@@ -22,13 +22,14 @@ low-cost, magnetic clip-on AR glasses prototype.
 - Phone: **Pixel 9a** (Tensor G4, DP Alt Mode out confirmed with display glasses).
 - Tracking: **6DoF walk-around, "Path B"** — global-shutter camera (Arducam B0332 / OV9281, ext. trigger) + IMU
   (Adafruit LSM6DSOX #4438) hardware-synced by a **Seeed XIAO RP2040**; our own VIO (OpenVINS/Basalt port) on the phone.
-- Optics: if the Thompson Innovation Fund comes through, **used donor display glasses** (birdbath + Sony micro-OLED;
-  XREAL Air gen 1, Rokid Max, RayNeo Air 2/3s, Legion Glasses Gen 2 — avoid Legion Gen 1, 96 g). Requirements:
-  USB-C DP Alt input, 1080p/eye, Full SBS 3840x1080 preferred, light front. Otherwise the DIY build
-  (2.9" dual LCD kit + Cardboard lenses + acrylic beam splitter).
+- Optics: **used donor display glasses** (birdbath + Sony micro-OLED) — locked Dec 22, 2026 when the Thompson
+  award came through (CA$700). Buy whichever is cheapest used: XREAL Air gen 1, Rokid Max, RayNeo Air 2/3s,
+  Legion Glasses Gen 2 (avoid Legion Gen 1, 96 g). Requirements: USB-C DP Alt input, 1080p/eye, Full SBS
+  3840x1080 preferred, light front. The DIY optics route is dropped.
 - Input: phone touchscreen as touchpad (phone stays in hand).
 - Software: native Android, Kotlin + C++/NDK, OpenGL ES 3. GPL-3.0 (OpenVINS is GPL-3.0).
-- Budget: CA$564.46 parts + HST = CA$637.84 (target < CA$650). BoM: `hardware/bom/bom.csv`.
+- Budget: **CA$700 from the Thompson award.** BoM CA$564.46 + HST = CA$637.84, leaving ~CA$62 for price drift,
+  a spare pass-through breakout or a USB-C→HDMI adapter. BoM: `hardware/bom/bom.csv`. Keep receipts.
 
 ## Build stages (see docs/roadmap.md)
 0. **Phone-only app** (CA$0) — ARCore-pinned windows, window manager, SBS stereo, `PoseProvider` + `DisplayTarget` interfaces. Works on the Pixel 9a.
@@ -38,6 +39,26 @@ low-cost, magnetic clip-on AR glasses prototype.
 3. Camera + IMU sync; VIO on a PC first, then on Android (NDK) → 6DoF `PoseProvider`.
 4. Display: donor glasses or DIY optics.
 5. Integration + calibration on the magnetic clip.
+
+## Status and next steps (Dec 22, 2026)
+- **Funded, parts being ordered now.** Re-check BoM prices before buying (they're from Nov 29); the used glasses
+  price is the big variable (budgeted CA$290, used range CA$150–290).
+- **Stage 0** works on the Pixel 9a (pinned windows, gaze/grab, SBS).
+- **Stage 0.5** (app windows) is built and compiles, **not yet run on the phone**. Design: `AppHostService`
+  runs as uid 2000 through Shizuku (wireless-debugging start, re-start after each reboot), creates a trusted
+  virtual display (1280x800 @ 200 dpi) per app, `am start --display`, injects touch/key events; the display
+  renders into a SurfaceTexture drawn on the window quad. Pause policy: cull outside a 45° cone; app windows
+  out of view 1.5 s or unlooked-at 30 s get their surface detached (display OFF → app stops), shown greyed.
+  Unverified on device: IME on the phone screen for app text fields, pause actually stopping the app (`dumpsys`).
+- **Next for 0.5, in order:** (1) run the roadmap's Stage 0.5 checks and log them; (2) trackpad-style cursor
+  inside the gazed window + Bluetooth keyboard forwarding; (3) pinch-resize with `VirtualDisplay.resize` so text
+  stays sharp, per-window DPI; (4) restore the workspace head-relative on launch. Extras: per-window "keep live",
+  multiple windows per app. Exit criterion: 30 min of Chrome + one other app without looking at the phone screen.
+- **Stage 1 can start now:** a USB-C→HDMI adapter (~CA$15–20) and any monitor stand in for the glasses.
+- **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
+  the Android SDK to /opt/android-sdk and writes `app/local.properties`. Debug APKs built in the cloud are signed
+  with a different key than Claude web's, so uninstall before switching between them.
+- Branch history: work so far is on `claude/exciting-goldberg-2ws6fl` until merged to `main`.
 
 ## Top risks
 1. DP HBR2 surviving the hand-wired USB-C pass-through that splices in the USB 2.0 hub.
