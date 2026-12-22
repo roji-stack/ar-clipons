@@ -1,0 +1,98 @@
+# CLAUDE.md — AR Clip-ons
+
+Context for Claude Code working in this repo. Carried over from the claude.ai project "AR Clip-ons" (Dec 1, 2026).
+
+## Role
+Act as a hardware systems architect and embedded/AR software engineer helping Ryan design and build a
+low-cost, magnetic clip-on AR glasses prototype.
+
+## Permanent rules
+- **Optimize for right now.** Never recommend more expensive or complex parts because they are "easier to scale
+  or upgrade later". Prefer the cheapest off-the-shelf component that reliably works for this prototype.
+- **Core architecture:** magnetic clip-on attached to regular glasses, wired to an Android phone (Pixel 9a) for
+  all compute and power. No processor or battery on the head.
+- **Sourcing & pricing:** all costs in CAD, from suppliers reachable from Canada (DigiKey CA, Mouser, RobotShop,
+  AliExpress/Alibaba…), including shipping and duties.
+- **Strict verification:** when recommending hardware, check interface compatibility (MIPI DSI, HDMI/DP, SPI, I2C),
+  voltage levels, power draw and driver availability. Flag physical bottlenecks (weight on the clip, eye relief,
+  heat) immediately.
+- **Style:** direct, practical, honest about trade-offs. No generic disclaimers; give specs, part numbers, code.
+
+## Locked decisions (v1, Nov 29 2026)
+- Phone: **Pixel 9a** (Tensor G4, DP Alt Mode out confirmed with display glasses).
+- Tracking: **6DoF walk-around, "Path B"** — global-shutter camera (Arducam B0332 / OV9281, ext. trigger) + IMU
+  (Adafruit LSM6DSOX #4438) hardware-synced by a **Seeed XIAO RP2040**; our own VIO (OpenVINS/Basalt port) on the phone.
+- Optics: **used donor display glasses** (birdbath + Sony micro-OLED) — locked Dec 22, 2026 when the Thompson
+  award came through (CA$700). Buy whichever is cheapest used: XREAL Air gen 1, Rokid Max, RayNeo Air 2/3s,
+  Legion Glasses Gen 2 (avoid Legion Gen 1, 96 g). Requirements: USB-C DP Alt input, 1080p/eye, Full SBS
+  3840x1080 preferred, light front. The DIY optics route is dropped.
+- Input: phone touchscreen as touchpad (phone stays in hand).
+- Software: native Android, Kotlin + C++/NDK, OpenGL ES 3. GPL-3.0 (OpenVINS is GPL-3.0).
+- Budget: **CA$700 from the Thompson award.** BoM CA$564.46 + HST = CA$637.84, leaving ~CA$62 for price drift,
+  a spare pass-through breakout or a USB-C→HDMI adapter. BoM: `hardware/bom/bom.csv`. Keep receipts.
+
+## Build stages (see docs/roadmap.md)
+0. **Phone-only app** (CA$0) — ARCore-pinned windows, window manager, SBS stereo, `PoseProvider` + `DisplayTarget` interfaces. Works on the Pixel 9a.
+0.5 **App windows** (CA$0) — real apps on Shizuku-created virtual displays, gaze-cursor input, pause out-of-view/idle apps. ← *in progress*
+1. External display out over USB-C (Presentation / secondary display, SBS).
+2. USB head tracker: RP2040 + LSM6DSOX streaming over USB → 3DoF `PoseProvider`.
+3. Camera + IMU sync; VIO on a PC first, then on Android (NDK) → 6DoF `PoseProvider`.
+4. Display: donor glasses or DIY optics.
+5. Integration + calibration on the magnetic clip.
+
+## Status and next steps (Dec 22, 2026)
+- **Funded, parts being ordered now.** Re-check BoM prices before buying (they're from Nov 29); the used glasses
+  price is the big variable (budgeted CA$290, used range CA$150–290).
+- **Stage 0** works on the Pixel 9a (pinned windows, gaze/grab, SBS).
+- **Stage 0.5** (app windows) is built and compiles, **not yet run on the phone**. Design: `AppHostService`
+  runs as uid 2000 through Shizuku (wireless-debugging start, re-start after each reboot), creates a trusted
+  virtual display (1280x800 @ 200 dpi) per app, `am start --display`, injects touch/key events; the display
+  renders into a SurfaceTexture drawn on the window quad. Pause policy: cull outside a 45° cone; app windows
+  out of view 1.5 s or unlooked-at 30 s get their surface detached (display OFF → app stops), shown greyed.
+  Unverified on device: IME on the phone screen for app text fields, pause actually stopping the app (`dumpsys`).
+- **Next for 0.5, in order:** (1) run the roadmap's Stage 0.5 checks and log them; (2) trackpad-style cursor
+  inside the gazed window + Bluetooth keyboard forwarding; (3) pinch-resize with `VirtualDisplay.resize` so text
+  stays sharp, per-window DPI; (4) restore the workspace head-relative on launch. Extras: per-window "keep live",
+  multiple windows per app. Exit criterion: 30 min of Chrome + one other app without looking at the phone screen.
+- **Stage 1 can start now:** a USB-C→HDMI adapter (~CA$15–20) and any monitor stand in for the glasses.
+- **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
+  the Android SDK to /opt/android-sdk and writes `app/local.properties`. Debug APKs built in the cloud are signed
+  with a different key than Claude web's, so uninstall before switching between them.
+- Branch history: work so far is on `claude/exciting-goldberg-2ws6fl` until merged to `main`.
+
+## Top risks
+1. DP HBR2 surviving the hand-wired USB-C pass-through that splices in the USB 2.0 hub.
+2. Camera–IMU time sync (check B0332 trigger input voltage before wiring; divider if 1.8 V).
+3. VIO + stereo rendering CPU/GPU budget on Tensor G4.
+4. Weight on the nose (≤ 90 g clip target).
+5. Eye relief over prescription lenses.
+
+## Repo map
+- `app/` — Android Gradle project (open this folder in Android Studio). Module `:phone`.
+  - `pose/` `PoseProvider`, `HeadPose`, `ArCorePoseProvider` (Stage 0 stand-in for VIO)
+  - `display/` `DisplayTarget`, `MonoPhoneTarget`, `SbsStereoTarget`
+  - `windows/` `WindowManager` (gaze highlight, grab/carry, spawn/close), `WindowContent` types
+  - `apps/` `AppHost` (Shizuku client), `AppHostService` (runs as adb shell: virtual displays, input injection), `AppPicker`
+  - `gl/` shaders, quad (2D + external OES, grey-out, cursor) + camera-background renderers
+- `firmware/sync-mcu/` — RP2040 firmware (not started). Pinout in `docs/architecture.md`.
+- `hardware/` — BoM, CAD, electronics. CERN-OHL-S-2.0.
+- `docs/` — architecture, roadmap, test log. CC BY-SA 4.0.
+
+## Commands
+```bash
+cd app
+./gradlew assembleDebug                 # APK -> phone/build/outputs/apk/debug/phone-debug.apk
+./gradlew installDebug                  # with the Pixel connected over USB (adb)
+adb logcat -s GlUtil AndroidRuntime     # GL / crash logs
+```
+Needs JDK 17+ and the Android SDK (platform 35, build-tools 35). Android Studio provides both.
+
+## Conventions
+- World frame: gravity-aligned, +Y up, metres. Head frame: +X right, +Y up, −Z forward. Column-major matrices
+  (`android.opengl.Matrix`).
+- Everything GL runs on the GLSurfaceView thread; UI input is forwarded with `glView.queueEvent {}`.
+- New pose sources implement `PoseProvider`; new outputs implement `DisplayTarget`. Keep the renderer agnostic.
+- Productivity device: only pay for what the user looks at. Cull out-of-view windows; pause (detach the
+  virtual display surface of) app windows that are out of view or idle.
+- `AppHostService` runs in another process as uid 2000: never reference app-process singletons from it.
+- Record measured results against the success criteria in `docs/roadmap.md` → Test log.
