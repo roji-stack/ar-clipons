@@ -35,7 +35,7 @@ Target: **under CA$650 including HST.** Full list with sources: [`hardware/bom/b
 
 | Item | Part | Budget or actual cost (CAD) |
 |---|---|---|
-| Donor display glasses | Used XREAL Air gen 1 (NR-7100RGL) | 290.00 |
+| Donor display glasses | RayNeo Air 4 Pro bundle (new) | 339.99 |
 | Tracking camera | Arducam B0332 (OV9281, global shutter, ext. trigger) | 67.99 |
 | IMU | Adafruit LSM6DSOX breakout (#4438) | 17.99 |
 | Sync MCU | Seeed XIAO RP2040 | 7.38 |
@@ -44,7 +44,7 @@ Target: **under CA$650 including HST.** Full list with sources: [`hardware/bom/b
 | Cable | 1 m right-angle USB-C, DP Alt | 25.00 |
 | Clip hardware | N52 magnets, steel shims, PETG | 40.00 |
 | Wiring, fasteners, shipping | — | 35.00 |
-| **Subtotal** | | **520.36** |
+| **Subtotal** | | **570.35** |
 
 ## Success criteria
 

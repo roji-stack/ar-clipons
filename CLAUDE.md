@@ -22,15 +22,14 @@ low-cost, magnetic clip-on AR glasses prototype.
 - Phone: **Pixel 9a** (Tensor G4, DP Alt Mode out confirmed with display glasses).
 - Tracking: **6DoF walk-around, "Path B"** — global-shutter camera (Arducam B0332 / OV9281, ext. trigger) + IMU
   (Adafruit LSM6DSOX #4438) hardware-synced by a **Seeed XIAO RP2040**; our own VIO (OpenVINS/Basalt port) on the phone.
-- Optics: **used donor display glasses** (birdbath + Sony micro-OLED) — locked Dec 22, 2026 when the Thompson
-  award came through (CA$700). Buy whichever is cheapest used: XREAL Air gen 1, Rokid Max, RayNeo Air 2/3s,
-  Legion Glasses Gen 2 (avoid Legion Gen 1, 96 g). Requirements: USB-C DP Alt input, 1080p/eye, Full SBS
-  3840x1080 preferred, light front. The DIY optics route is dropped.
+- Optics: **RayNeo Air 4 Pro donor display glasses** (76 g, USB-C DP Alt, 1080p/eye, 3840x1080 in 3D mode) —
+  ordered new Dec 2026 for CA$339.99 after the budgeted used XREAL Air sold out. Unverified: the Pixel 9a
+  outputting 3840x1080 to them; test on arrival, inside the return window. RayNeo's own app doesn't support
+  Pixels (not needed). The DIY optics route is dropped.
 - Input: phone touchscreen as touchpad (phone stays in hand).
 - Software: native Android, Kotlin + C++/NDK, OpenGL ES 3. GPL-3.0 (OpenVINS is GPL-3.0).
-- Budget: **CA$700 from the Thompson award.** BoM CA$520.36 + HST = CA$588.01 (Dec 23, glasses still at the
-  CA$290 budget), leaving ~CA$112. BoM: `hardware/bom/bom.csv`; actual spend: `hardware/bom/purchases.csv`
-  (CA$122.45 so far: camera, IMU, MCU). Keep receipts.
+- Budget: **CA$700 from the Thompson award.** BoM CA$570.35 + HST = CA$644.50 (Dec 23), leaving ~CA$55. BoM: `hardware/bom/bom.csv`; actual spend: `hardware/bom/purchases.csv`
+  (CA$506.64 so far: glasses, camera, IMU, MCU). Keep receipts.
 
 ## Build stages (see docs/roadmap.md)
 0. **Phone-only app** (CA$0) — ARCore-pinned windows, window manager, SBS stereo, `PoseProvider` + `DisplayTarget` interfaces. Works on the Pixel 9a.
@@ -42,8 +41,8 @@ low-cost, magnetic clip-on AR glasses prototype.
 5. Integration + calibration on the magnetic clip.
 
 ## Status and next steps (Dec 22, 2026)
-- **Funded, parts being ordered now.** Re-check BoM prices before buying (they're from Nov 29); the used glasses
-  price is the big variable (budgeted CA$290, used range CA$150–290).
+- **Funded, parts being ordered now.** Glasses, camera, IMU and MCU are ordered. Still to buy: hub board, USB-C
+  breakouts, cable, clip hardware, wiring. Re-check their BoM prices before buying (they're from Nov 29).
 - **Stage 0** works on the Pixel 9a (pinned windows, gaze/grab, SBS).
 - **Stage 0.5** (app windows) is built and compiles, **not yet run on the phone**. Design: `AppHostService`
   runs as uid 2000 through Shizuku (wireless-debugging start, re-start after each reboot), creates a trusted
