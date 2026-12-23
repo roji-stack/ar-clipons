@@ -1,0 +1,3 @@
+date,supplier,items,subtotal_cad,shipping_cad,hst_cad,total_cad,notes
+2026-12-22,Amazon.ca (sold by Arducam),Arducam OV9281 100fps mono USB camera,67.99,0.00,8.84,76.83,Arriving 2027-01-03
+,DigiKey CA,LSM6DSOX breakout + XIAO RP2040,25.37,15.00,5.25,45.62,Order date not recorded

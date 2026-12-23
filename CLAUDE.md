@@ -28,8 +28,9 @@ low-cost, magnetic clip-on AR glasses prototype.
   3840x1080 preferred, light front. The DIY optics route is dropped.
 - Input: phone touchscreen as touchpad (phone stays in hand).
 - Software: native Android, Kotlin + C++/NDK, OpenGL ES 3. GPL-3.0 (OpenVINS is GPL-3.0).
-- Budget: **CA$700 from the Thompson award.** BoM CA$564.46 + HST = CA$637.84, leaving ~CA$62 for price drift,
-  a spare pass-through breakout or a USB-C→HDMI adapter. BoM: `hardware/bom/bom.csv`. Keep receipts.
+- Budget: **CA$700 from the Thompson award.** BoM CA$520.36 + HST = CA$588.01 (Dec 23, glasses still at the
+  CA$290 budget), leaving ~CA$112. BoM: `hardware/bom/bom.csv`; actual spend: `hardware/bom/purchases.csv`
+  (CA$122.45 so far: camera, IMU, MCU). Keep receipts.
 
 ## Build stages (see docs/roadmap.md)
 0. **Phone-only app** (CA$0) — ARCore-pinned windows, window manager, SBS stereo, `PoseProvider` + `DisplayTarget` interfaces. Works on the Pixel 9a.

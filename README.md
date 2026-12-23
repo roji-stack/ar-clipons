@@ -33,18 +33,18 @@ See [`docs/architecture.md`](docs/architecture.md) for the signal and power budg
 
 Target: **under CA$650 including HST.** Full list with sources: [`hardware/bom/bom.csv`](hardware/bom/bom.csv).
 
-| Item | Part | Budget (CAD) |
+| Item | Part | Budget or actual cost (CAD) |
 |---|---|---|
 | Donor display glasses | Used XREAL Air gen 1 (NR-7100RGL) | 290.00 |
-| Tracking camera | Arducam B0332 (OV9281, global shutter, ext. trigger) | 120.00 |
+| Tracking camera | Arducam B0332 (OV9281, global shutter, ext. trigger) | 67.99 |
 | IMU | Adafruit LSM6DSOX breakout (#4438) | 17.41 |
 | Sync MCU | Seeed XIAO RP2040 | 7.05 |
 | USB hub | FE1.1S 4-port module | 12.00 |
 | USB-C breakouts | 24-pin male + female test boards | 25.00 |
 | Cable | 1 m right-angle USB-C, DP Alt | 25.00 |
 | Clip hardware | N52 magnets, steel shims, PETG | 40.00 |
-| Wiring, fasteners, shipping | — | 28.00 |
-| **Subtotal** | | **564.46** |
+| Wiring, fasteners, shipping | — | 35.91 |
+| **Subtotal** | | **520.36** |
 
 ## Success criteria
 
