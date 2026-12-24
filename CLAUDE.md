@@ -55,7 +55,8 @@ low-cost, magnetic clip-on AR glasses prototype.
   inside the gazed window + Bluetooth keyboard forwarding; (3) pinch-resize with `VirtualDisplay.resize` so text
   stays sharp, per-window DPI; (4) restore the workspace head-relative on launch. Extras: per-window "keep live",
   multiple windows per app. Exit criterion: 30 min of Chrome + one other app without looking at the phone screen.
-- **Stage 1** (glasses output) is built and compiles, **not yet run on the glasses**. Design: `GlassesController`
+- **Stage 1** (glasses output) shows app windows on the glasses (first run Dec 24); the roadmap's Stage 1
+  checks aren't logged yet. Black = see-through, so the glasses' clip-on lens shade must be off. Design: `GlassesController`
   puts a `Presentation` on the first real external display and requests 3840x1080 via `preferredDisplayModeId`,
   then after 3 s via Shizuku (`cmd display set-user-preferred-display-mode`). `GlassesOutput` is a second EGL
   surface drawn by the GLSurfaceView's own thread and context. The phone goes black and acts as the touchpad.

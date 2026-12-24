@@ -21,6 +21,7 @@ Results for each success criterion go here as they are measured.
 | 2026-12-01 | 0 | Pinned windows, gaze/grab, SBS on Pixel 9a | Works (first run, no numbers yet) |
 | 2026-12-24 | 1 | RayNeo Air 4 Pro on Pixel 9a over USB-C, 2D mode | Works, 1920x1080 @ 60 Hz |
 | 2026-12-24 | 1 | Same, 3D mode | Black by default: Android picks 640x480. Forcing 3840x1080 @ 60 Hz gives a picture (see below) |
+| 2026-12-24 | 1 | Stage 1 app: app windows on the glasses, phone as touchpad | Works (first run, no numbers yet). Room not visible behind the windows; suspected clip-on lens shade |
 
 ### Forcing 3840x1080 on the glasses
 In 3D mode the glasses offer 3840x1080 @ 60 Hz, but Android defaults to 640x480. The display ID changes on every
