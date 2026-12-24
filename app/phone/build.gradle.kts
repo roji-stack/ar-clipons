@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.rojistack.arclipons"
         minSdk = 30          // Display APIs used here; Pixel 9a ships Android 15+
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0-apps"
+        versionCode = 3
+        versionName = "0.3.0-glasses"
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 

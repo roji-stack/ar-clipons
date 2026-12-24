@@ -24,4 +24,7 @@ interface IAppHost {
     oneway void injectMotion(int displayId, int action, float x, float y, long downTime) = 5;
 
     oneway void injectKey(int displayId, int keyCode) = 6;
+
+    /** Sets an external display's preferred mode. Returns "" on success, else the error text. */
+    String setDisplayMode(int displayId, int width, int height, float refreshHz) = 7;
 }

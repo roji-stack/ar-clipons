@@ -13,8 +13,8 @@ class EyeView {
 
 /**
  * How a frame is laid out on the output surface.
- * Stage 0 renders both targets on the phone screen. Stage 1 sends [SbsStereoTarget]
- * to the glasses over DP Alt Mode (3840x1080 Full SBS, or 1920x1080 Half SBS).
+ * On the phone screen: [MonoPhoneTarget] or a [SbsStereoTarget] preview. On the glasses (see [GlassesOutput]):
+ * [SbsStereoTarget] at 3840x1080 when they are in 3D mode, [MonoGlassesTarget] at 1920x1080 in 2D mode.
  */
 interface DisplayTarget {
     val label: String
@@ -28,6 +28,7 @@ interface DisplayTarget {
 
 private val NEAR = 0.05f
 private val FAR = 50f
+const val GLASSES_VFOV_DEG = 24f
 
 /** Phone-screen AR: one viewport, ARCore's camera projection so content lines up with passthrough. */
 class MonoPhoneTarget(private val cameraProjection: () -> FloatArray?) : DisplayTarget {
@@ -50,12 +51,12 @@ class MonoPhoneTarget(private val cameraProjection: () -> FloatArray?) : Display
  * Side-by-side stereo, as the donor glasses expect in SBS 3D mode.
  *
  * @param ipdM interpupillary distance in metres (adult median ~63 mm).
- * @param vFovDeg vertical FOV per eye. 24 deg matches a ~46 deg diagonal 16:9 birdbath
- *   (XREAL Air class). Replace with the measured value once the donor arrives.
+ * @param vFovDeg vertical FOV per eye. 24 deg matches a ~46 deg diagonal 16:9 birdbath, which is what
+ *   RayNeo's "201 inch at 6 m" works out to. Replace with the measured value after calibration.
  */
 class SbsStereoTarget(
     var ipdM: Float = 0.063f,
-    var vFovDeg: Float = 24f,
+    var vFovDeg: Float = GLASSES_VFOV_DEG,
 ) : DisplayTarget {
     override val label = "SBS stereo"
     override val showPassthrough = false   // black = transparent on additive optics
@@ -80,6 +81,21 @@ class SbsStereoTarget(
             Matrix.multiplyMM(eye.view, 0, shift, 0, headView, 0)
             Matrix.frustumM(eye.projection, 0, -top * aspect, top * aspect, -top, top, NEAR, FAR)
         }
+        return eyes
+    }
+}
+
+/** Glasses in 2D mode: both eyes get the same picture. Windows stay pinned but have no stereo depth. */
+class MonoGlassesTarget(var vFovDeg: Float = GLASSES_VFOV_DEG) : DisplayTarget {
+    override val label = "2D (glasses)"
+    override val showPassthrough = false   // black = transparent on additive optics
+    private val eye = EyeView()
+    private val eyes = listOf(eye)
+
+    override fun layout(head: HeadPose, width: Int, height: Int): List<EyeView> {
+        eye.x = 0; eye.y = 0; eye.width = width; eye.height = height
+        Matrix.invertM(eye.view, 0, head.headToWorld, 0)
+        Matrix.perspectiveM(eye.projection, 0, vFovDeg, width.toFloat() / height, NEAR, FAR)
         return eyes
     }
 }

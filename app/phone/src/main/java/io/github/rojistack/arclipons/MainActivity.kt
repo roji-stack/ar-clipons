@@ -10,8 +10,10 @@ import android.opengl.GLSurfaceView
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.Display
 import android.view.Gravity
 import android.view.MotionEvent
+import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
@@ -23,6 +25,7 @@ import android.widget.Toast
 import com.google.ar.core.exceptions.UnavailableException
 import io.github.rojistack.arclipons.apps.AppHost
 import io.github.rojistack.arclipons.apps.AppPicker
+import io.github.rojistack.arclipons.display.GlassesController
 import io.github.rojistack.arclipons.display.MonoPhoneTarget
 import io.github.rojistack.arclipons.display.SbsStereoTarget
 import io.github.rojistack.arclipons.pose.ArCorePoseProvider
@@ -35,6 +38,9 @@ class MainActivity : Activity() {
     private lateinit var renderer: SceneRenderer
     private lateinit var statusView: TextView
     private lateinit var modeButton: Button
+    private lateinit var testButton: Button
+    private lateinit var glasses: GlassesController
+    private var testPattern = false
 
     private lateinit var mono: MonoPhoneTarget
     private val sbs = SbsStereoTarget()
@@ -47,8 +53,9 @@ class MainActivity : Activity() {
     private val statusTick = object : Runnable {
         override fun run() {
             val s = renderer.stats
+            val out = glasses.status?.let { "\nGlasses: $it" } ?: ""
             statusView.text = "%.0f fps · %s · %d windows · apps %d live / %d paused"
-                .format(s.fps, s.poseStatus, s.windowCount, s.appsLive, s.appsPaused)
+                .format(s.fps, s.poseStatus, s.windowCount, s.appsLive, s.appsPaused) + out
             ui.postDelayed(this, 500)
         }
     }
@@ -57,7 +64,7 @@ class MainActivity : Activity() {
         override fun onDisplayAdded(id: Int) {}
         override fun onDisplayRemoved(id: Int) {}
         override fun onDisplayChanged(id: Int) {
-            glView.queueEvent { renderer.onDisplayRotated() }
+            if (id == Display.DEFAULT_DISPLAY) glView.queueEvent { renderer.onDisplayRotated() }
         }
     }
 
@@ -78,14 +85,16 @@ class MainActivity : Activity() {
             renderMode = GLSurfaceView.RENDERMODE_CONTINUOUSLY
         }
         setupTouch()
+        glasses = GlassesController(this, renderer.glasses, ui, appHost, glView::queueEvent, ::onGlassesChanged)
 
         modeButton = button("Mode: mono") { toggleMode() }
         val appButton = button("+ App") { openAppPicker() }
         val backButton = button("Back") { glView.queueEvent { renderer.windows.backInGazed() } }
         val closeButton = button("Close") { glView.queueEvent { renderer.windows.closeGazed() } }
+        testButton = button("Test: off") { setTestPattern(!testPattern) }.apply { visibility = View.GONE }
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            addView(modeButton); addView(appButton); addView(backButton); addView(closeButton)
+            addView(modeButton); addView(appButton); addView(backButton); addView(closeButton); addView(testButton)
         }
         statusView = TextView(this).apply {
             setTextColor(Color.WHITE); setShadowLayer(4f, 0f, 0f, Color.BLACK); textSize = 13f
@@ -103,6 +112,17 @@ class MainActivity : Activity() {
         hideSystemBars()
 
         getSystemService(DisplayManager::class.java).registerDisplayListener(displayListener, ui)
+    }
+
+    // Tied to start/stop, not resume/pause, so a permission dialog doesn't drop the glasses back to mirroring.
+    override fun onStart() {
+        super.onStart()
+        glasses.start()
+    }
+
+    override fun onStop() {
+        glasses.stop()
+        super.onStop()
     }
 
     override fun onResume() {
@@ -162,6 +182,19 @@ class MainActivity : Activity() {
         modeButton.text = if (stereo) "Mode: SBS" else "Mode: mono"
     }
 
+    private fun onGlassesChanged() {
+        val on = glasses.connected
+        modeButton.isEnabled = !on   // only affects the phone picture, which is black while glasses are on
+        testButton.visibility = if (on) View.VISIBLE else View.GONE
+        if (!on && testPattern) setTestPattern(false)
+    }
+
+    private fun setTestPattern(on: Boolean) {
+        testPattern = on
+        glView.queueEvent { renderer.testPattern = on }
+        testButton.text = if (on) "Test: on" else "Test: off"
+    }
+
     /** Raw touches go to the window manager on the GL thread; it decides tap/scroll/grab per window. */
     private fun setupTouch() {
         glView.setOnTouchListener { v, ev ->
@@ -211,11 +244,11 @@ class MainActivity : Activity() {
         AlertDialog.Builder(this)
             .setTitle(message)
             .setMessage(
-                "App windows need Shizuku (free) for adb-level access:\n\n" +
+                "App windows, and sometimes 3D on the glasses, need Shizuku (free) for adb-level access:\n\n" +
                     "1. Install Shizuku from the Play Store.\n" +
                     "2. Settings > Developer options > turn on Wireless debugging (on Wi-Fi).\n" +
                     "3. Open Shizuku > Start (via Wireless debugging) and follow its pairing steps.\n" +
-                    "4. Come back and press + App again, then allow AR Clip-ons.\n\n" +
+                    "4. Come back and press + App again (or reconnect the glasses), then allow AR Clip-ons.\n\n" +
                     "After a phone reboot, open Shizuku and press Start again."
             )
             .setPositiveButton("OK", null)

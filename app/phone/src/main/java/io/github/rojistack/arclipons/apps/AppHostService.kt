@@ -88,6 +88,17 @@ class AppHostService(base: Context) : IAppHost.Stub() {
         return if (out.contains("Error") || out.contains("Exception")) out.trim() else ""
     }
 
+    override fun setDisplayMode(displayId: Int, width: Int, height: Int, refreshHz: Float): String {
+        val p = ProcessBuilder(
+            "cmd", "display", "set-user-preferred-display-mode",
+            width.toString(), height.toString(), refreshHz.toString(), displayId.toString(),
+        ).redirectErrorStream(true).start()
+        val out = p.inputStream.bufferedReader().readText().trim()
+        val code = p.waitFor()
+        Log.i(TAG, "display $displayId mode ${width}x$height@$refreshHz: exit $code $out")
+        return if (code != 0 || out.contains("Error") || out.contains("Exception")) out.ifEmpty { "exit $code" } else ""
+    }
+
     override fun injectMotion(displayId: Int, action: Int, x: Float, y: Float, downTime: Long) {
         val props = arrayOf(MotionEvent.PointerProperties().apply { id = 0; toolType = MotionEvent.TOOL_TYPE_FINGER })
         val coords = arrayOf(MotionEvent.PointerCoords().apply { this.x = x; this.y = y; pressure = 1f; size = 1f })

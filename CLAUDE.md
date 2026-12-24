@@ -40,11 +40,12 @@ low-cost, magnetic clip-on AR glasses prototype.
 4. Display: donor glasses or DIY optics.
 5. Integration + calibration on the magnetic clip.
 
-## Status and next steps (Dec 22, 2026)
+## Status and next steps (Dec 24, 2026)
 - **Funded, parts being ordered now.** Glasses, camera, IMU and MCU are ordered. Still to buy: hub board, USB-C
   breakouts, cable, clip hardware, wiring. Re-check their BoM prices before buying (they're from Nov 29).
 - **Stage 0** works on the Pixel 9a (pinned windows, gaze/grab, SBS).
-- **Stage 0.5** (app windows) is built and compiles, **not yet run on the phone**. Design: `AppHostService`
+- **Stage 0.5** (app windows) runs on the phone (Ryan, Dec 23); the roadmap's Stage 0.5
+  checks aren't logged yet. Design: `AppHostService`
   runs as uid 2000 through Shizuku (wireless-debugging start, re-start after each reboot), creates a trusted
   virtual display (1280x800 @ 200 dpi) per app, `am start --display`, injects touch/key events; the display
   renders into a SurfaceTexture drawn on the window quad. Pause policy: cull outside a 45° cone; app windows
@@ -54,10 +55,15 @@ low-cost, magnetic clip-on AR glasses prototype.
   inside the gazed window + Bluetooth keyboard forwarding; (3) pinch-resize with `VirtualDisplay.resize` so text
   stays sharp, per-window DPI; (4) restore the workspace head-relative on launch. Extras: per-window "keep live",
   multiple windows per app. Exit criterion: 30 min of Chrome + one other app without looking at the phone screen.
-- **Stage 1 can start now:** a USB-C→HDMI adapter (~CA$15–20) and any monitor stand in for the glasses.
+- **Stage 1** (glasses output) is built and compiles, **not yet run on the glasses**. Design: `GlassesController`
+  puts a `Presentation` on the first real external display and requests 3840x1080 via `preferredDisplayModeId`,
+  then after 3 s via Shizuku (`cmd display set-user-preferred-display-mode`). `GlassesOutput` is a second EGL
+  surface drawn by the GLSurfaceView's own thread and context. The phone goes black and acts as the touchpad.
+  Glasses in 2D mode get a mono view. "Test" button = left/right alignment pattern. Checks: `docs/roadmap.md`.
 - **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
   the Android SDK to /opt/android-sdk and writes `app/local.properties`. Debug APKs built in the cloud are signed
-  with a different key than Claude web's, so uninstall before switching between them.
+  with a different key than Claude web's, so uninstall before switching between them. If Maven Central returns random 404s in the cloud, Google's
+  mirror works: `https://maven-central.storage-download.googleapis.com/maven2/`.
 - Branch history: work so far is on `claude/exciting-goldberg-2ws6fl` until merged to `main`.
 
 ## Top risks
@@ -70,10 +76,11 @@ low-cost, magnetic clip-on AR glasses prototype.
 ## Repo map
 - `app/` — Android Gradle project (open this folder in Android Studio). Module `:phone`.
   - `pose/` `PoseProvider`, `HeadPose`, `ArCorePoseProvider` (Stage 0 stand-in for VIO)
-  - `display/` `DisplayTarget`, `MonoPhoneTarget`, `SbsStereoTarget`
+  - `display/` `DisplayTarget`, `MonoPhoneTarget`, `SbsStereoTarget`, `MonoGlassesTarget`, `GlassesController` (finds the
+    glasses, 3D mode), `GlassesOutput` (EGL surface)
   - `windows/` `WindowManager` (gaze highlight, grab/carry, spawn/close), `WindowContent` types
   - `apps/` `AppHost` (Shizuku client), `AppHostService` (runs as adb shell: virtual displays, input injection), `AppPicker`
-  - `gl/` shaders, quad (2D + external OES, grey-out, cursor) + camera-background renderers
+  - `gl/` shaders, quad (2D + external OES, grey-out, cursor) + camera-background renderers, `StereoTestPattern`
 - `firmware/sync-mcu/` — RP2040 firmware (not started). Pinout in `docs/architecture.md`.
 - `hardware/` — BoM, CAD, electronics. CERN-OHL-S-2.0.
 - `docs/` — architecture, roadmap, test log. CC BY-SA 4.0.

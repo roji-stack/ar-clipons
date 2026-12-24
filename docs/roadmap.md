@@ -29,8 +29,17 @@ reconnect (including a 2D/3D switch), so look it up each time in `dumpsys displa
     adb shell cmd display set-user-preferred-display-mode 3840 1080 60.0 <displayId>
     adb shell cmd display clear-user-preferred-display-mode <displayId>
 
-Still to test: the app requesting the mode itself (`preferredDisplayModeId`, or this command through Shizuku), and
-side-by-side content lining up in the glasses.
+The Stage 1 app does this by itself: first through its window, then through this command via Shizuku. The Shizuku
+request may stay saved for the glasses; the clear command above undoes it.
+
+### Stage 1 checks (to measure)
+- 3D: the status line reads `3D 3840x1080@60`. Note whether Shizuku was needed
+  (`adb logcat -s GlassesController AppHostService`).
+- Test pattern: left eye sees only LEFT, right eye only RIGHT; one cross, one frame; 1 m disc looks nearest.
+- Pinned windows fuse into one image and stay put while the phone moves.
+- 2D: switching the glasses to 2D gives a single normal picture without restarting the app.
+- Unplug and replug: windows survive.
+- fps with 3 live app windows, and phone temperature + battery after 10 min.
 
 ### Stage 0.5 checks (to measure)
 - Chrome opens in a window, tap clicks at the cursor ring, drag scrolls, two-finger tap = Back.
