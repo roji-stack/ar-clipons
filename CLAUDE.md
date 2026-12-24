@@ -56,8 +56,9 @@ low-cost, magnetic clip-on AR glasses prototype.
   stays sharp, per-window DPI; (4) restore the workspace head-relative on launch. Extras: per-window "keep live",
   multiple windows per app. Exit criterion: 30 min of Chrome + one other app without looking at the phone screen.
 - **Stage 1** (glasses output) shows app windows on the glasses (first run Dec 24); the roadmap's Stage 1
-  checks aren't logged yet. Open problem: black
-  should show the room, but the glasses' fixed front lens is very dark and the room wasn't visible. Design: `GlassesController`
+  checks aren't logged yet. Black should show
+  the room, but the tinted front lens blocks it. That lens is separate from the birdbath optics (attached to the frame),
+  so it gets removed; do that only after the Stage 1 checks pass, since it likely ends the return option. Design: `GlassesController`
   puts a `Presentation` on the first real external display and requests 3840x1080 via `preferredDisplayModeId`,
   then after 3 s via Shizuku (`cmd display set-user-preferred-display-mode`). `GlassesOutput` is a second EGL
   surface drawn by the GLSurfaceView's own thread and context. The phone goes black and acts as the touchpad.
