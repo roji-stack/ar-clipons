@@ -23,6 +23,7 @@ Results for each success criterion go here as they are measured.
 | 2026-12-24 | 1 | Same, 3D mode | Black by default: Android picks 640x480. Forcing 3840x1080 @ 60 Hz gives a picture (see below) |
 | 2026-12-24 | 1 | Stage 1 app: app windows on the glasses, phone as touchpad | Works (first run, no numbers yet). Room not visible behind the windows; the front lens is too dark, even unplugged in a bright room. It is separate from the birdbath optics but attached to the frame (Ryan), so plan: remove it. See-through without it not yet measured |
 | 2026-12-24 | 1 | Stereo test pattern on the glasses in 3D mode | Pass: LEFT/RIGHT each in the correct eye only, one fused cross, 1 m disc nearest and 5 m farthest |
+| 2026-12-24 | 2 | Firmware in an RP2040 emulator with a simulated LSM6DSOX (not real hardware) | Pass: 1318/1318 samples at 416 Hz; missing sensor, silent INT1 and late connection all reported and handled |
 
 ### Forcing 3840x1080 on the glasses
 In 3D mode the glasses offer 3840x1080 @ 60 Hz, but Android defaults to 640x480. The display ID changes on every
@@ -33,6 +34,15 @@ reconnect (including a 2D/3D switch), so look it up each time in `dumpsys displa
 
 The Stage 1 app does this by itself: first through its window, then through this command via Shizuku. The Shizuku
 request may stay saved for the glasses; the clear command above undoes it.
+
+### Stage 2 checks (to measure)
+The phone has one USB-C port, so until the Stage 4 hub exists the tracker and the glasses can't both be plugged in.
+Test the tracker with windows on the phone screen.
+- LED blinks green; `imu_check.py` shows ~416 Hz, 1.00 g at rest, 0 lost.
+- App status line reads `IMU 3DoF 416 Hz`; turning, tilting and rolling the sensor move the view the right way.
+- Heading drift after 10 min, sensor left still, then again worn on the head.
+- Unplug: the app returns to ARCore. Replug: the tracker takes over and windows stay roughly in place.
+- Lag: note whether windows trail or overshoot on quick turns (`PREDICT_S` in `UsbTrackerPoseProvider.kt`).
 
 ### Stage 1 checks (to measure)
 - 3D: the status line reads `3D 3840x1080@60`. Note whether Shizuku was needed

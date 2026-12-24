@@ -18,6 +18,7 @@ class ArCorePoseProvider(private val activity: Activity) : PoseProvider, Passthr
 
     @Volatile private var session: Session? = null
     private var installRequested = false
+    private var suspended = false
 
     private val background = CameraBackground()
     private var textureBound = false
@@ -58,6 +59,7 @@ class ArCorePoseProvider(private val activity: Activity) : PoseProvider, Passthr
             geometryDirty = true
         }
         session!!.resume()
+        suspended = false
         return true
     }
 
@@ -65,6 +67,18 @@ class ArCorePoseProvider(private val activity: Activity) : PoseProvider, Passthr
     fun pause() { session?.pause() }
 
     fun close() { session?.close(); session = null }
+
+    /** GL thread: turn the camera and tracking off while another pose source is in use. */
+    fun setSuspended(on: Boolean) {
+        val s = session ?: return
+        if (on == suspended) return
+        if (on) {
+            s.pause()
+        } else {
+            try { s.resume() } catch (e: CameraNotAvailableException) { return }   // retried next frame
+        }
+        suspended = on
+    }
 
     override fun onSurfaceCreated() {
         background.create()

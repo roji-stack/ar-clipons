@@ -29,16 +29,21 @@ import io.github.rojistack.arclipons.display.GlassesController
 import io.github.rojistack.arclipons.display.MonoPhoneTarget
 import io.github.rojistack.arclipons.display.SbsStereoTarget
 import io.github.rojistack.arclipons.pose.ArCorePoseProvider
+import io.github.rojistack.arclipons.pose.SwitchingPoseProvider
+import io.github.rojistack.arclipons.pose.UsbTrackerPoseProvider
 
 class MainActivity : Activity() {
 
     private lateinit var glView: GLSurfaceView
     private lateinit var arPose: ArCorePoseProvider
+    private lateinit var tracker: UsbTrackerPoseProvider
+    private lateinit var pose: SwitchingPoseProvider
     private lateinit var appHost: AppHost
     private lateinit var renderer: SceneRenderer
     private lateinit var statusView: TextView
     private lateinit var modeButton: Button
     private lateinit var testButton: Button
+    private lateinit var recentreButton: Button
     private lateinit var glasses: GlassesController
     private var testPattern = false
 
@@ -56,6 +61,7 @@ class MainActivity : Activity() {
             val out = glasses.status?.let { "\nGlasses: $it" } ?: ""
             statusView.text = "%.0f fps · %s · %d windows · apps %d live / %d paused"
                 .format(s.fps, s.poseStatus, s.windowCount, s.appsLive, s.appsPaused) + out
+            recentreButton.visibility = if (pose.usingTracker) View.VISIBLE else View.GONE
             ui.postDelayed(this, 500)
         }
     }
@@ -73,9 +79,11 @@ class MainActivity : Activity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         arPose = ArCorePoseProvider(this)
+        tracker = UsbTrackerPoseProvider(this)
+        pose = SwitchingPoseProvider(arPose, tracker)
         appHost = AppHost(packageName).apply { onError = ::showAppHostError }
-        mono = MonoPhoneTarget { arPose.cameraProjection() }
-        renderer = SceneRenderer(arPose, mono, { display?.rotation ?: 0 }, appHost)
+        mono = MonoPhoneTarget { pose.cameraProjection() }
+        renderer = SceneRenderer(pose, mono, { display?.rotation ?: 0 }, appHost)
 
         glView = GLSurfaceView(this).apply {
             preserveEGLContextOnPause = true
@@ -92,9 +100,11 @@ class MainActivity : Activity() {
         val backButton = button("Back") { glView.queueEvent { renderer.windows.backInGazed() } }
         val closeButton = button("Close") { glView.queueEvent { renderer.windows.closeGazed() } }
         testButton = button("Test: off") { setTestPattern(!testPattern) }.apply { visibility = View.GONE }
+        recentreButton = button("Recentre") { glView.queueEvent { tracker.recentre() } }.apply { visibility = View.GONE }
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             addView(modeButton); addView(appButton); addView(backButton); addView(closeButton); addView(testButton)
+            addView(recentreButton)
         }
         statusView = TextView(this).apply {
             setTextColor(Color.WHITE); setShadowLayer(4f, 0f, 0f, Color.BLACK); textSize = 13f
@@ -118,10 +128,12 @@ class MainActivity : Activity() {
     override fun onStart() {
         super.onStart()
         glasses.start()
+        tracker.start()
     }
 
     override fun onStop() {
         glasses.stop()
+        tracker.stop()
         super.onStop()
     }
 

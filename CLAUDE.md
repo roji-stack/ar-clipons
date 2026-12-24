@@ -41,7 +41,7 @@ low-cost, magnetic clip-on AR glasses prototype.
 5. Integration + calibration on the magnetic clip.
 
 ## Status and next steps (Dec 24, 2026)
-- **Funded, parts being ordered now.** Glasses, camera, IMU and MCU are ordered. Still to buy: hub board, USB-C
+- **Funded, parts being ordered now.** Glasses, IMU and MCU have arrived; the camera is due Jan 3. Still to buy: hub board, USB-C
   breakouts, cable, clip hardware, wiring. Re-check their BoM prices before buying (they're from Nov 29).
 - **Stage 0** works on the Pixel 9a (pinned windows, gaze/grab, SBS).
 - **Stage 0.5** (app windows) runs on the phone (Ryan, Dec 23); the roadmap's Stage 0.5
@@ -63,6 +63,10 @@ low-cost, magnetic clip-on AR glasses prototype.
   then after 3 s via Shizuku (`cmd display set-user-preferred-display-mode`). `GlassesOutput` is a second EGL
   surface drawn by the GLSurfaceView's own thread and context. The phone goes black and acts as the touchpad.
   Glasses in 2D mode get a mono view. "Test" button = left/right alignment pattern. Checks: `docs/roadmap.md`.
+- **Stage 2** (head tracker) is written but not yet run on real hardware: firmware passes in an RP2040 emulator with a
+  simulated sensor, and the app side has unit tests. Next: solder headers, wire and flash (`firmware/sync-mcu/README.md`),
+  then the Stage 2 checks in `docs/roadmap.md`. `SwitchingPoseProvider` uses the tracker whenever it streams, ARCore otherwise.
+  The phone has one USB-C port, so tracker + glasses together needs the Stage 4 hub board.
 - **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
   the Android SDK to /opt/android-sdk and writes `app/local.properties`. Debug APKs built in the cloud are signed
   with a different key than Claude web's, so uninstall before switching between them. If Maven Central returns random 404s in the cloud, Google's
@@ -71,20 +75,21 @@ low-cost, magnetic clip-on AR glasses prototype.
 
 ## Top risks
 1. DP HBR2 surviving the hand-wired USB-C pass-through that splices in the USB 2.0 hub.
-2. Camera–IMU time sync (check B0332 trigger input voltage before wiring; divider if 1.8 V).
+2. Camera–IMU time sync. The B0332 trigger takes 3.3 V directly, but trigger mode needs a UVC control Android may not expose.
 3. VIO + stereo rendering CPU/GPU budget on Tensor G4.
 4. Weight on the nose (≤ 90 g clip target).
 5. Eye relief over prescription lenses.
 
 ## Repo map
 - `app/` — Android Gradle project (open this folder in Android Studio). Module `:phone`.
-  - `pose/` `PoseProvider`, `HeadPose`, `ArCorePoseProvider` (Stage 0 stand-in for VIO)
+  - `pose/` `PoseProvider`, `HeadPose`, `ArCorePoseProvider` (Stage 0 stand-in for VIO), `UsbTrackerPoseProvider` (Stage 2, 3DoF),
+    `SwitchingPoseProvider`, and plain-JVM `ImuFilter` + `TrackerProtocol` (unit tested)
   - `display/` `DisplayTarget`, `MonoPhoneTarget`, `SbsStereoTarget`, `MonoGlassesTarget`, `GlassesController` (finds the
     glasses, 3D mode), `GlassesOutput` (EGL surface)
   - `windows/` `WindowManager` (gaze highlight, grab/carry, spawn/close), `WindowContent` types
   - `apps/` `AppHost` (Shizuku client), `AppHostService` (runs as adb shell: virtual displays, input injection), `AppPicker`
   - `gl/` shaders, quad (2D + external OES, grey-out, cursor) + camera-background renderers, `StereoTestPattern`
-- `firmware/sync-mcu/` — RP2040 firmware (not started). Pinout in `docs/architecture.md`.
+- `firmware/sync-mcu/` — RP2040 head tracker firmware (IMU only; camera trigger is Stage 3). Build, wiring, flashing: its README.
 - `hardware/` — BoM, CAD, electronics. CERN-OHL-S-2.0.
 - `docs/` — architecture, roadmap, test log. CC BY-SA 4.0.
 
@@ -92,6 +97,7 @@ low-cost, magnetic clip-on AR glasses prototype.
 ```bash
 cd app
 ./gradlew assembleDebug                 # APK -> phone/build/outputs/apk/debug/phone-debug.apk
+./gradlew testDebugUnitTest            # pose maths + tracker protocol
 ./gradlew installDebug                  # with the Pixel connected over USB (adb)
 adb logcat -s GlUtil AndroidRuntime     # GL / crash logs
 ```

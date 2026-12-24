@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.rojistack.arclipons"
         minSdk = 30          // Display APIs used here; Pixel 9a ships Android 15+
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.3.0-glasses"
+        versionCode = 4
+        versionName = "0.4.0-tracker"
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
@@ -40,4 +40,5 @@ dependencies {
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
+    testImplementation("junit:junit:4.13.2")
 }

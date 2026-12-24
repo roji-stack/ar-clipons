@@ -7,8 +7,8 @@
 | Phone → clip (one cable) | USB-C: 2 DP lanes (DP Alt Mode), USB 2.0 D+/D−, VBUS, CC, SBU | Pixel 9a supports DP Alt Mode out |
 | Pass-through board | DP lanes, CC, SBU, VBUS wired straight from the male to the female breakout | D+/D− are cut and sent to the hub upstream port instead |
 | Hub (FE1.1S) downstream | Port 1: donor glasses USB 2.0 (its own IMU/HID, unused for tracking) · Port 2: Arducam B0332 UVC · Port 3: XIAO RP2040 | USB 2.0 high speed, 480 Mb/s shared |
-| XIAO RP2040 → LSM6DSOX | SPI0 + INT1 data-ready | IMU at 400–800 Hz |
-| XIAO RP2040 → camera | Trigger pulse on XVS | Camera captures on each pulse; MCU logs pulse time |
+| XIAO RP2040 → LSM6DSOX | SPI0 + INT1 data-ready | IMU at 416 Hz |
+| XIAO RP2040 → camera | Trigger pulse on pad F (ground on G) | Camera captures on each pulse; MCU logs pulse time |
 
 ## Timing
 
@@ -48,10 +48,12 @@ Total is about 3 W from the phone's USB-C port. Check battery drain early; add a
 | D10 | GPIO3 | LSM6DSOX SDA (MOSI) |
 | D7 | GPIO1 | LSM6DSOX CS |
 | D1 | GPIO27 | LSM6DSOX INT1 |
-| D2 | GPIO28 | Camera XVS trigger |
+| D2 | GPIO28 | Camera trigger, pad F |
 | 3V3 / GND | — | LSM6DSOX VIN / GND |
 
-**Check before wiring:** confirm the B0332 trigger input voltage in Arducam's manual. If it is a 1.8 V input, add a resistor divider from the 3.3 V GPIO.
+**Camera trigger:** Arducam's docs give 0–3.3 V, rising edge, at least 2 µs high for the B0332, so the GPIO drives it
+directly with no divider. Trigger mode is switched on through a UVC control that Android's Camera2 may not expose; that
+may need libuvc. Check that the board that arrives is a B0332 with F and G pads.
 
 ## Known risks
 
