@@ -19,6 +19,18 @@ Results for each success criterion go here as they are measured.
 | Date | Stage | Test | Result |
 |---|---|---|---|
 | 2026-12-01 | 0 | Pinned windows, gaze/grab, SBS on Pixel 9a | Works (first run, no numbers yet) |
+| 2026-12-24 | 1 | RayNeo Air 4 Pro on Pixel 9a over USB-C, 2D mode | Works, 1920x1080 @ 60 Hz |
+| 2026-12-24 | 1 | Same, 3D mode | Black by default: Android picks 640x480. Forcing 3840x1080 @ 60 Hz gives a picture (see below) |
+
+### Forcing 3840x1080 on the glasses
+In 3D mode the glasses offer 3840x1080 @ 60 Hz, but Android defaults to 640x480. The display ID changes on every
+reconnect (including a 2D/3D switch), so look it up each time in `dumpsys display`:
+
+    adb shell cmd display set-user-preferred-display-mode 3840 1080 60.0 <displayId>
+    adb shell cmd display clear-user-preferred-display-mode <displayId>
+
+Still to test: the app requesting the mode itself (`preferredDisplayModeId`, or this command through Shizuku), and
+side-by-side content lining up in the glasses.
 
 ### Stage 0.5 checks (to measure)
 - Chrome opens in a window, tap clicks at the cursor ring, drag scrolls, two-finger tap = Back.

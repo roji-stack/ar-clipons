@@ -23,9 +23,9 @@ low-cost, magnetic clip-on AR glasses prototype.
 - Tracking: **6DoF walk-around, "Path B"** — global-shutter camera (Arducam B0332 / OV9281, ext. trigger) + IMU
   (Adafruit LSM6DSOX #4438) hardware-synced by a **Seeed XIAO RP2040**; our own VIO (OpenVINS/Basalt port) on the phone.
 - Optics: **RayNeo Air 4 Pro donor display glasses** (76 g, USB-C DP Alt, 1080p/eye, 3840x1080 in 3D mode) —
-  ordered new Dec 2026 for CA$339.99 after the budgeted used XREAL Air sold out. Unverified: the Pixel 9a
-  outputting 3840x1080 to them; test on arrival, inside the return window. RayNeo's own app doesn't support
-  Pixels (not needed). The DIY optics route is dropped.
+  ordered new Dec 2026 for CA$339.99 after the budgeted used XREAL Air sold out. Verified Dec 24:
+  the Pixel 9a drives them at 3840x1080 @ 60 Hz in 3D mode, but Android defaults to 640x480 (black), so the mode
+  must be requested (see `docs/roadmap.md`). RayNeo's own app doesn't support Pixels (not needed). The DIY optics route is dropped.
 - Input: phone touchscreen as touchpad (phone stays in hand).
 - Software: native Android, Kotlin + C++/NDK, OpenGL ES 3. GPL-3.0 (OpenVINS is GPL-3.0).
 - Budget: **CA$700 from the Thompson award.** BoM CA$570.35 + HST = CA$644.50 (Dec 23), leaving ~CA$55. BoM: `hardware/bom/bom.csv`; actual spend: `hardware/bom/purchases.csv`
