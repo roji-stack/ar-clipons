@@ -2,4 +2,4 @@ date,supplier,items,subtotal_cad,shipping_cad,hst_cad,total_cad,notes
 2026-12-22,Amazon.ca (sold by Arducam),Arducam OV9281 100fps mono USB camera,67.99,0.00,8.84,76.83,Arriving 2027-01-03
 ,DigiKey CA,LSM6DSOX breakout (17.99) + XIAO RP2040 (7.38),25.37,15.00,5.25,45.62,Order date not recorded
 ,Best Buy Marketplace (sold by RayNeo),RayNeo Air 4 Pro bundle (Sound Tube + USB-C adapter),339.99,0.00,44.20,384.19,Order date not recorded. Regular price 449.00
-2026-12-28,Sayal Electronics (in store),60/40 solder (41.95) + breadboard 2.1x6.4 in (4.95) + 22 AWG solid wire 7 colours x 5 ft (8.95) + etched prototyping PCB 8x16 in (9.95),65.80,0.00,8.55,74.35,Bench supplies. 28-day returns with 30% restocking fee possible; some categories final sale
+2026-12-28,Sayal Electronics (in store),60/40 solder (41.95) + breadboard 2.1x6.4 in (4.95) + 22 AWG solid wire 7 colours x 5 ft (8.95),55.85,0.00,7.26,63.11,Bench supplies. Receipt total is 74.35: it includes a personal item (9.95 + 1.29 HST) not charged to the project. 28-day returns with 30% restocking fee possible; some categories final sale

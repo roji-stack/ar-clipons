@@ -28,9 +28,9 @@ low-cost, magnetic clip-on AR glasses prototype.
   must be requested (see `docs/roadmap.md`). RayNeo's own app doesn't support Pixels (not needed). The DIY optics route is dropped.
 - Input: phone touchscreen as touchpad (phone stays in hand).
 - Software: native Android, Kotlin + C++/NDK, OpenGL ES 3. GPL-3.0 (OpenVINS is GPL-3.0).
-- Budget: **CA$700 from the Thompson award.** BoM CA$636.15 + HST = CA$718.85 (Dec 28), ~CA$19 over:
+- Budget: **CA$700 from the Thompson award.** BoM CA$626.20 + HST = CA$707.61 (Dec 28), ~CA$8 over:
   bench supplies weren't budgeted. First cut to try: reuse the glasses' own cable instead of buying one (CA$28 with HST). BoM: `hardware/bom/bom.csv`; actual spend: `hardware/bom/purchases.csv`
-  (CA$580.99 so far: glasses, camera, IMU, MCU, bench supplies; CA$119.01 left). Keep receipts.
+  (CA$569.75 so far: glasses, camera, IMU, MCU, bench supplies; CA$130.25 left). Keep receipts.
 
 ## Build stages (see docs/roadmap.md)
 0. **Phone-only app** (CA$0) — ARCore-pinned windows, window manager, SBS stereo, `PoseProvider` + `DisplayTarget` interfaces. Works on the Pixel 9a.
