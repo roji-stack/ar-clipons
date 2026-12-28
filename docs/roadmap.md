@@ -24,6 +24,7 @@ Results for each success criterion go here as they are measured.
 | 2026-12-24 | 1 | Stage 1 app: app windows on the glasses, phone as touchpad | Works (first run, no numbers yet). Room not visible behind the windows; the front lens is too dark, even unplugged in a bright room. It is separate from the birdbath optics but attached to the frame (Ryan), so plan: remove it. See-through without it not yet measured |
 | 2026-12-24 | 1 | Stereo test pattern on the glasses in 3D mode | Pass: LEFT/RIGHT each in the correct eye only, one fused cross, 1 m disc nearest and 5 m farthest |
 | 2026-12-24 | 2 | Firmware in an RP2040 emulator with a simulated LSM6DSOX (not real hardware) | Pass: 1318/1318 samples at 416 Hz; missing sensor, silent INT1 and late connection all reported and handled |
+| 2026-12-28 | 2 | Firmware on the real XIAO RP2040, no sensor connected | Boots and shows red (sensor not found), as expected |
 
 ### Forcing 3840x1080 on the glasses
 In 3D mode the glasses offer 3840x1080 @ 60 Hz, but Android defaults to 640x480. The display ID changes on every
