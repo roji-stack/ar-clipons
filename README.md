@@ -31,7 +31,7 @@ See [`docs/architecture.md`](docs/architecture.md) for the signal and power budg
 
 ## Bill of materials
 
-Budget: **CA$700 including HST.** Currently forecast at CA$707.61, so about CA$8 still has to be cut. Full list with sources: [`hardware/bom/bom.csv`](hardware/bom/bom.csv).
+Budget: **CA$700 including HST.** Currently forecast at CA$679.36. Full list with sources: [`hardware/bom/bom.csv`](hardware/bom/bom.csv).
 
 | Item | Part | Budget or actual cost (CAD) |
 |---|---|---|
@@ -41,11 +41,11 @@ Budget: **CA$700 including HST.** Currently forecast at CA$707.61, so about CA$8
 | Sync MCU | Seeed XIAO RP2040 | 7.38 |
 | USB hub | FE1.1S 4-port module | 12.00 |
 | USB-C breakouts | 24-pin male + female test boards | 25.00 |
-| Cable | 1 m right-angle USB-C, DP Alt | 25.00 |
+| Cable | USB-C cable that came with the glasses | 0.00 |
 | Clip hardware | N52 magnets, steel shims, PETG | 40.00 |
 | Wiring, fasteners, shipping | — | 35.00 |
 | Bench supplies | Solder, breadboard, hookup wire | 55.85 |
-| **Subtotal** | | **626.20** |
+| **Subtotal** | | **601.20** |
 
 ## Success criteria
 
