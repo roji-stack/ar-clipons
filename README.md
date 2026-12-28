@@ -31,7 +31,7 @@ See [`docs/architecture.md`](docs/architecture.md) for the signal and power budg
 
 ## Bill of materials
 
-Target: **under CA$650 including HST.** Full list with sources: [`hardware/bom/bom.csv`](hardware/bom/bom.csv).
+Budget: **CA$700 including HST.** Currently forecast at CA$718.85, so about CA$19 still has to be cut. Full list with sources: [`hardware/bom/bom.csv`](hardware/bom/bom.csv).
 
 | Item | Part | Budget or actual cost (CAD) |
 |---|---|---|
@@ -44,7 +44,8 @@ Target: **under CA$650 including HST.** Full list with sources: [`hardware/bom/b
 | Cable | 1 m right-angle USB-C, DP Alt | 25.00 |
 | Clip hardware | N52 magnets, steel shims, PETG | 40.00 |
 | Wiring, fasteners, shipping | — | 35.00 |
-| **Subtotal** | | **570.35** |
+| Bench supplies | Solder, breadboard, hookup wire, prototyping PCB | 65.80 |
+| **Subtotal** | | **636.15** |
 
 ## Success criteria
 

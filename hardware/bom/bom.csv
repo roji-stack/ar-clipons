@@ -9,3 +9,7 @@ USB-C pass-through breakouts,24-pin USB-C male + female test boards,1,25.00,25.0
 Video/data cable,"1 m right-angle USB-C, 10 Gbps, 4K60 DP Alt",1,25.00,25.00,not ordered,Newegg.ca,https://www.newegg.ca/p/0S8-04J2-003R7,DP Alt + USB 2.0 + VBUS,Must be video-rated
 Clip hardware,"N52 6x2 mm magnets, adhesive steel shims, PETG",1,40.00,40.00,not ordered,JC Magnetics + campus printer,https://www.jc-magnetics.com/6mmx2mm-magnet-disc-N52,,
 Wiring and fasteners,"30 AWG wire, headers, M2 screws, heat-set inserts",1,20.00,20.00,not ordered,Amazon.ca / DigiKey,,,Link added when ordered
+Solder,60/40 solder wire (QKA-243),1,41.95,41.95,arrived,Sayal Electronics (in store),,,Not in original budget. Check the label says rosin or flux core
+Breadboard,2.1x6.4 in solderless (EBB-434),1,4.95,4.95,arrived,Sayal Electronics (in store),,,Not in original budget
+Hookup wire,"22 AWG solid, 7 colours x 5 ft (WBA-7372A-7)",1,8.95,8.95,arrived,Sayal Electronics (in store),,,Not in original budget. For the breadboard; not a substitute for the 30 AWG
+Prototyping PCB,"Etched, single-sided, 8x16 in (EFA-0816)",1,9.95,9.95,arrived,Sayal Electronics (in store),,,Not in original budget and not needed for the current plan
