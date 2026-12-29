@@ -69,8 +69,10 @@ low-cost, magnetic clip-on AR glasses prototype.
   `SwitchingPoseProvider` uses the tracker whenever it streams, ARCore otherwise.
   The phone has one USB-C port, so tracker + glasses together needs the Stage 4 hub board.
 - **Stage 4 hub (decided Dec 29):** use a ready-made AR glasses adapter with separate USB data ports instead of the hand-wired
-  hub board + USB-C breakouts; 2-3 cables to the head are fine for the prototype. Candidate: Guermok 5-in-1 (listed as 480 Mbps),
-  up to ~CA$55 before tax and returnable. Price, Pixel support and 3840x1080 not confirmed; not bought yet.
+  hub board + USB-C breakouts; 2-3 cables to the head are fine for the prototype. As cheap as possible (Ryan). Front-runner:
+  Eazedream AR glasses hub, a version **with a USB port** (AliExpress 1005008516358626, from $12.94, currency and version unclear), plus
+  an ordinary USB hub Ryan owns on that port for camera + XIAO. Backup: Guermok 5-in-1 (~CA$58-63, over the ~CA$55 limit).
+  For both, USB data on the Pixel and 3840x1080 are not confirmed; not bought yet.
   RayNeo's own adapter has no usable data port.
 - **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
   the Android SDK to /opt/android-sdk and writes `app/local.properties`. Debug APKs built in the cloud are signed
