@@ -68,6 +68,9 @@ low-cost, magnetic clip-on AR glasses prototype.
   drift (expected, not measured). Still to check: drift in degrees, wearing it on the head (`docs/roadmap.md`).
   `SwitchingPoseProvider` uses the tracker whenever it streams, ARCore otherwise.
   The phone has one USB-C port, so tracker + glasses together needs the Stage 4 hub board.
+- **Stage 4 hub, undecided (Dec 29):** hold the FE1.1S hub board and USB-C breakouts. Candidate replacement: a ready-made AR glasses
+  adapter with separate USB data ports (Guermok 5-in-1, listed as 480 Mbps), which avoids the hand-wired DP splice but means
+  2-3 cables to the head instead of one. Price, Pixel support and 3840x1080 not confirmed. RayNeo's own adapter has no usable data port.
 - **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
   the Android SDK to /opt/android-sdk and writes `app/local.properties`. Debug APKs built in the cloud are signed
   with a different key than Claude web's, so uninstall before switching between them. If Maven Central returns random 404s in the cloud, Google's

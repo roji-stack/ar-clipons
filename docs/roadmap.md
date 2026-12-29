@@ -32,6 +32,7 @@ Results for each success criterion go here as they are measured.
 | 2026-12-29 | 2 | Firmware v3 on hardware | 7 blinks (wires connected, no answer). The breakout has a second DO and CS on its 5-pin auxiliary row; checking whether those were used |
 | 2026-12-29 | 2 | Same, wires moved to the 9-pin row | Pass: LED blinks green, so the XIAO reads the sensor and INT1 works. Sample rate and motion not yet checked |
 | 2026-12-29 | 2 | Tracker on the Pixel 9a with app 0.4.0 | Works (Ryan): view follows the sensor, no overshoot. Heading drift is noticeable, as expected without a camera; not measured yet |
+| 2026-12-29 | 4 | XIAO in the charging port of RayNeo's USB-C adapter, to avoid needing a hub | Does not work (Ryan) |
 
 ### Forcing 3840x1080 on the glasses
 In 3D mode the glasses offer 3840x1080 @ 60 Hz, but Android defaults to 640x480. The display ID changes on every
