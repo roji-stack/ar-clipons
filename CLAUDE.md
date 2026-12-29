@@ -28,7 +28,7 @@ low-cost, magnetic clip-on AR glasses prototype.
   must be requested (see `docs/roadmap.md`). RayNeo's own app doesn't support Pixels (not needed). The DIY optics route is dropped.
 - Input: phone touchscreen as touchpad (phone stays in hand).
 - Software: native Android, Kotlin + C++/NDK, OpenGL ES 3. GPL-3.0 (OpenVINS is GPL-3.0).
-- Budget: **CA$700 from the Thompson award.** BoM CA$601.20 + HST = CA$679.36 (Dec 28), leaving ~CA$20.
+- Budget: **CA$700 from the Thompson award.** BoM CA$589.99 + HST = CA$666.69 (Dec 29), leaving ~CA$33.
   The glasses' own USB-C cable is reused instead of buying one. BoM: `hardware/bom/bom.csv`; actual spend: `hardware/bom/purchases.csv`
   (CA$569.75 so far: glasses, camera, IMU, MCU, bench supplies; CA$130.25 left). Keep receipts.
 
@@ -69,10 +69,9 @@ low-cost, magnetic clip-on AR glasses prototype.
   `SwitchingPoseProvider` uses the tracker whenever it streams, ARCore otherwise.
   The phone has one USB-C port, so tracker + glasses together needs the Stage 4 hub board.
 - **Stage 4 hub (decided Dec 29):** use a ready-made AR glasses adapter with separate USB data ports instead of the hand-wired
-  hub board + USB-C breakouts; 2-3 cables to the head are fine for the prototype. As cheap as possible (Ryan). Front-runner:
-  Eazedream AR glasses hub, a version **with a USB port** (AliExpress 1005008516358626, from $12.94, currency and version unclear), plus
-  an ordinary USB hub Ryan owns on that port for camera + XIAO. Backup: Guermok 5-in-1 (~CA$58-63, over the ~CA$55 limit).
-  For both, USB data on the Pixel and 3840x1080 are not confirmed; not bought yet.
+  hub board + USB-C breakouts; 2-3 cables to the head are fine for the prototype. Chosen: **Eazedream AR glasses hub,
+  version C** (AliExpress 1005008516358626, CA$25.79 + tax, USB-C video + PD + USB-A 2.0), plus an ordinary USB hub Ryan owns on the USB-A
+  port for camera + XIAO. Not bought yet; USB data on the Pixel and 3840x1080 are unconfirmed. Backup: Guermok 5-in-1 (~CA$58-63).
   RayNeo's own adapter has no usable data port.
 - **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
   the Android SDK to /opt/android-sdk and writes `app/local.properties`. Debug APKs built in the cloud are signed

@@ -31,7 +31,7 @@ See [`docs/architecture.md`](docs/architecture.md) for the signal and power budg
 
 ## Bill of materials
 
-Budget: **CA$700 including HST.** Currently forecast at CA$679.36. Full list with sources: [`hardware/bom/bom.csv`](hardware/bom/bom.csv).
+Budget: **CA$700 including HST.** Currently forecast at CA$666.69. Full list with sources: [`hardware/bom/bom.csv`](hardware/bom/bom.csv).
 
 | Item | Part | Budget or actual cost (CAD) |
 |---|---|---|
@@ -39,13 +39,12 @@ Budget: **CA$700 including HST.** Currently forecast at CA$679.36. Full list wit
 | Tracking camera | Arducam B0332 (OV9281, global shutter, ext. trigger) | 67.99 |
 | IMU | Adafruit LSM6DSOX breakout (#4438) | 17.99 |
 | Sync MCU | Seeed XIAO RP2040 | 7.38 |
-| USB hub | FE1.1S 4-port module | 12.00 |
-| USB-C breakouts | 24-pin male + female test boards | 25.00 |
+| Glasses adapter | Eazedream AR glasses hub, version C (video + USB 2.0) | 25.79 |
 | Cable | USB-C cable that came with the glasses | 0.00 |
 | Clip hardware | N52 magnets, steel shims, PETG | 40.00 |
 | Wiring, fasteners, shipping | — | 35.00 |
 | Bench supplies | Solder, breadboard, hookup wire | 55.85 |
-| **Subtotal** | | **601.20** |
+| **Subtotal** | | **589.99** |
 
 ## Success criteria
 
