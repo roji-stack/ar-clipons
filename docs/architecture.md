@@ -2,6 +2,10 @@
 
 ## Signal path
 
+**Prototype (decided 2026-12-29):** a ready-made USB-C adapter near the phone splits video to the glasses from two USB data
+ports (camera, XIAO), so 2-3 thin cables go to the head. The single-cable design below, with a hand-wired pass-through
+board, is a later option.
+
 | Link | Signals | Notes |
 |---|---|---|
 | Phone → clip (one cable) | USB-C: 2 DP lanes (DP Alt Mode), USB 2.0 D+/D−, VBUS, CC, SBU | Pixel 9a supports DP Alt Mode out |

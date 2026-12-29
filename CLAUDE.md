@@ -42,8 +42,8 @@ low-cost, magnetic clip-on AR glasses prototype.
 5. Integration + calibration on the magnetic clip.
 
 ## Status and next steps (Dec 24, 2026)
-- **Funded, parts being ordered now.** Glasses, IMU and MCU have arrived; the camera is due Jan 3. Still to buy: hub board, USB-C
-  breakouts, clip hardware, wiring. Re-check their BoM prices before buying (they're from Nov 29).
+- **Funded, parts being ordered now.** Glasses, IMU and MCU have arrived; the camera is due Jan 3. Still to buy: glasses adapter with
+  data ports, clip hardware, wiring. Re-check their BoM prices before buying (they're from Nov 29).
 - **Stage 0** works on the Pixel 9a (pinned windows, gaze/grab, SBS).
 - **Stage 0.5** (app windows) runs on the phone (Ryan, Dec 23); the roadmap's Stage 0.5
   checks aren't logged yet. Design: `AppHostService`
@@ -68,9 +68,10 @@ low-cost, magnetic clip-on AR glasses prototype.
   drift (expected, not measured). Still to check: drift in degrees, wearing it on the head (`docs/roadmap.md`).
   `SwitchingPoseProvider` uses the tracker whenever it streams, ARCore otherwise.
   The phone has one USB-C port, so tracker + glasses together needs the Stage 4 hub board.
-- **Stage 4 hub, undecided (Dec 29):** hold the FE1.1S hub board and USB-C breakouts. Candidate replacement: a ready-made AR glasses
-  adapter with separate USB data ports (Guermok 5-in-1, listed as 480 Mbps), which avoids the hand-wired DP splice but means
-  2-3 cables to the head instead of one. Price, Pixel support and 3840x1080 not confirmed. RayNeo's own adapter has no usable data port.
+- **Stage 4 hub (decided Dec 29):** use a ready-made AR glasses adapter with separate USB data ports instead of the hand-wired
+  hub board + USB-C breakouts; 2-3 cables to the head are fine for the prototype. Candidate: Guermok 5-in-1 (listed as 480 Mbps),
+  up to ~CA$55 before tax and returnable. Price, Pixel support and 3840x1080 not confirmed; not bought yet.
+  RayNeo's own adapter has no usable data port.
 - **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
   the Android SDK to /opt/android-sdk and writes `app/local.properties`. Debug APKs built in the cloud are signed
   with a different key than Claude web's, so uninstall before switching between them. If Maven Central returns random 404s in the cloud, Google's
@@ -78,7 +79,7 @@ low-cost, magnetic clip-on AR glasses prototype.
 - Branch history: work so far is on `claude/exciting-goldberg-2ws6fl` until merged to `main`.
 
 ## Top risks
-1. DP HBR2 surviving the hand-wired USB-C pass-through that splices in the USB 2.0 hub.
+1. The ready-made adapter passing 3840x1080 @ 60 Hz while its USB data ports run the camera and tracker.
 2. Camera–IMU time sync. The B0332 trigger takes 3.3 V directly, but trigger mode needs a UVC control Android may not expose.
 3. VIO + stereo rendering CPU/GPU budget on Tensor G4.
 4. Weight on the nose (≤ 90 g clip target).

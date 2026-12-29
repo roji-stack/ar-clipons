@@ -49,7 +49,7 @@ Budget: **CA$700 including HST.** Currently forecast at CA$679.36. Full list wit
 
 ## Success criteria
 
-1. **Display:** the phone drives the clip-on at 1080p per eye (side-by-side stereo) over one USB-C cable, through the hub/pass-through board.
+1. **Display:** the phone drives the clip-on at 1080p per eye (side-by-side stereo) through a USB-C adapter that also carries the camera and tracker data (2-3 cables to the head; one cable is a later goal).
 2. **Sync:** camera frames and IMU samples share one clock, timestamp error < 1 ms.
 3. **Tracking:** VIO on the phone at ≥ 30 Hz, position drift < 5 % of distance over a 20 m indoor loop.
 4. **Latency:** motion-to-photon < 50 ms (measured with 240 fps video).
