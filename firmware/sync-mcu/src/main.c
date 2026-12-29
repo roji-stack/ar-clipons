@@ -1,5 +1,5 @@
 // Head tracker firmware: timestamps LSM6DSOX samples on the data-ready edge and streams them over USB serial.
-// LED: red = sensor not found, blue = sensor found but INT1 is silent, green blink = working.
+// LED: solid red = no signal on DO, flickering red = DO connected but no valid answer, blue = sensor found but INT1 is silent, green blink = working.
 #include "hardware/sync.h"
 #include "lsm6dsox.h"
 #include "pico/stdio/driver.h"
@@ -42,9 +42,10 @@ static void led_init(uint pin) {
     gpio_set_dir(pin, GPIO_OUT);
 }
 
-static void show_state(uint8_t state, uint64_t now) {
+static void show_state(uint8_t state, uint8_t who, uint64_t now) {
     bool blink = (now / 500000) & 1;
-    gpio_put(PIN_LED_RED, state != STATE_NO_IMU);
+    bool flicker = (now / 100000) & 1;
+    gpio_put(PIN_LED_RED, !(state == STATE_NO_IMU && (who == 0 || flicker)));
     gpio_put(PIN_LED_BLUE, state != STATE_NO_INT1);
     gpio_put(PIN_LED_GREEN, !(state == STATE_OK && blink));
 }
@@ -120,6 +121,6 @@ int main(void) {
         }
 
         now = time_us_64();
-        show_state(!running ? STATE_NO_IMU : now - last_edge > INT1_SILENT_US && now > last_edge ? STATE_NO_INT1 : STATE_OK, now);
+        show_state(!running ? STATE_NO_IMU : now - last_edge > INT1_SILENT_US && now > last_edge ? STATE_NO_INT1 : STATE_OK, who, now);
     }
 }

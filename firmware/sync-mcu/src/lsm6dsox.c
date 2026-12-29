@@ -15,12 +15,19 @@
 
 #define READ 0x80
 
+// The breakout pulls CS up through 10 k behind a diode, so it rises slowly. Without this wait the sensor
+// misses the gap between two transfers and runs them together.
+static void deselect(void) {
+    gpio_put(PIN_CS, 1);
+    busy_wait_us_32(5);
+}
+
 static void read_regs(uint8_t reg, uint8_t *buf, size_t n) {
     uint8_t cmd = reg | READ;
     gpio_put(PIN_CS, 0);
     spi_write_blocking(IMU_SPI, &cmd, 1);
     spi_read_blocking(IMU_SPI, 0, buf, n);
-    gpio_put(PIN_CS, 1);
+    deselect();
 }
 
 static uint8_t read_reg(uint8_t reg) {
@@ -33,19 +40,19 @@ static void write_reg(uint8_t reg, uint8_t value) {
     uint8_t out[2] = {reg, value};
     gpio_put(PIN_CS, 0);
     spi_write_blocking(IMU_SPI, out, 2);
-    gpio_put(PIN_CS, 1);
+    deselect();
 }
 
 void lsm6dsox_bus_init(void) {
     gpio_init(PIN_CS);
     gpio_put(PIN_CS, 1);
     gpio_set_dir(PIN_CS, GPIO_OUT);
-    spi_init(IMU_SPI, 2 * 1000 * 1000);   // sensor allows 10 MHz; slow is kinder to jumper wires
+    spi_init(IMU_SPI, 500 * 1000);         // the breakout's level shifters (10 k pull-ups) are slow
     spi_set_format(IMU_SPI, 8, SPI_CPOL_1, SPI_CPHA_1, SPI_MSB_FIRST);
     gpio_set_function(PIN_SCK, GPIO_FUNC_SPI);
     gpio_set_function(PIN_MOSI, GPIO_FUNC_SPI);
     gpio_set_function(PIN_MISO, GPIO_FUNC_SPI);
-    gpio_pull_down(PIN_MISO);             // an unconnected sensor reads 0x00, not noise
+    gpio_pull_down(PIN_MISO);             // DO unconnected reads 0x00; connected but idle reads 0xFF
 }
 
 uint8_t lsm6dsox_who_am_i(void) { return read_reg(REG_WHO_AM_I); }

@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#define FW_VERSION 1
+#define FW_VERSION 2
 
 #define FRAME_SYNC0 0xA5
 #define FRAME_SYNC1 0x5A

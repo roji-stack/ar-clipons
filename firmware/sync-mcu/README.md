@@ -7,15 +7,19 @@ The camera trigger (Stage 3) isn't in yet.
 
 Both boards need their header pins soldered. Wire with USB unplugged.
 
-| XIAO | LSM6DSOX (Adafruit #4438) |
+Listed in the order of the pins on the sensor's 9-pin side:
+
+| LSM6DSOX (Adafruit #4438) | XIAO |
 |---|---|
-| 3V3 | VIN |
+| VIN | 3V3 |
+| 3Vo | not used |
 | GND | GND |
-| D7 | CS |
-| D8 | SCL |
-| D9 | DO |
-| D10 | SDA |
-| D1 | INT1 |
+| SCL | D8 |
+| SDA | D10 |
+| DO | D9 |
+| CS | D7 |
+| INT1 | D1 |
+| INT2 | not used |
 
 Lay the sensor flat, chip side up, with its printed Y arrow pointing the way you look.
 
@@ -24,10 +28,13 @@ Lay the sensor flat, chip side up, with its printed Y arrow pointing the way you
 1. Hold the XIAO's **B** (boot) button while plugging it into the computer. A drive called `RPI-RP2` appears.
 2. Copy `sync_mcu.uf2` onto it. It restarts by itself.
 
-| LED | Meaning |
+The XIAO also has a separate red power light that is always on, and the sensor has a green one.
+
+| Status LED | Meaning |
 |---|---|
 | Green, blinking | Working |
-| Red | Sensor not found: check power and the four data wires. It retries every second |
+| Solid red | Nothing on DO: check the DO wire and the sensor's power. It retries every second |
+| Flickering red | DO is connected but the sensor gives no valid answer: check CS, SCL and SDA |
 | Blue | Sensor works but INT1 is silent: check D1. Runs at about 50 Hz meanwhile |
 
 `python3 tools/imu_check.py` (needs `pip install pyserial`) prints live readings on a computer.

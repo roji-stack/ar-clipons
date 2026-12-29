@@ -64,8 +64,8 @@ low-cost, magnetic clip-on AR glasses prototype.
   then after 3 s via Shizuku (`cmd display set-user-preferred-display-mode`). `GlassesOutput` is a second EGL
   surface drawn by the GLSurfaceView's own thread and context. The phone goes black and acts as the touchpad.
   Glasses in 2D mode get a mono view. "Test" button = left/right alignment pattern. Checks: `docs/roadmap.md`.
-- **Stage 2** (head tracker) is written. The firmware is flashed on the real XIAO and boots (red LED, no sensor yet); with a sensor it has only
-  passed in an emulator, and the app side only has unit tests. Next: solder headers and wire (`firmware/sync-mcu/README.md`),
+- **Stage 2** (head tracker) is written. The firmware is flashed on the real XIAO and boots. With the sensor wired, v1 showed red
+  (CS timing bug); v2 fixes that but has only run in an emulator. The app side only has unit tests. Next: flash v2 (`firmware/sync-mcu/README.md`),
   then the Stage 2 checks in `docs/roadmap.md`. `SwitchingPoseProvider` uses the tracker whenever it streams, ARCore otherwise.
   The phone has one USB-C port, so tracker + glasses together needs the Stage 4 hub board.
 - **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
