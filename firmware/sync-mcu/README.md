@@ -7,7 +7,8 @@ The camera trigger (Stage 3) isn't in yet.
 
 Both boards need their header pins soldered. Wire with USB unplugged.
 
-Listed in the order of the pins on the sensor's 9-pin side:
+Use only the sensor's **9-pin row** (`VIN 3Vo GND SCL SDA DO CS I1 I2`), listed here in order. The 5-pin row
+(`SCX SDX CS DO GND`) also has a DO and a CS, but those belong to a separate auxiliary bus and don't work here.
 
 | LSM6DSOX (Adafruit #4438) | XIAO |
 |---|---|
@@ -18,8 +19,8 @@ Listed in the order of the pins on the sensor's 9-pin side:
 | SDA | D10 |
 | DO | D9 |
 | CS | D7 |
-| INT1 | D1 |
-| INT2 | not used |
+| I1 (INT1) | D1 |
+| I2 (INT2) | not used |
 
 Lay the sensor flat, chip side up, with its printed Y arrow pointing the way you look.
 
@@ -40,7 +41,7 @@ The XIAO also has a separate red power light that is always on, and the sensor h
 | 4 blinks | DO → D9 not connected |
 | 5 blinks | SDA and DO are swapped |
 | 6 blinks | The data wires are in some other wrong order |
-| 7 blinks | All four are connected but the sensor doesn't answer correctly |
+| 7 blinks | All four are connected but the sensor doesn't answer: check that DO and CS are on the 9-pin row |
 | Blue | Sensor works but INT1 is silent: check D1. Runs at about 50 Hz meanwhile |
 
 `python3 tools/imu_check.py` (needs `pip install pyserial`) prints live readings on a computer.
