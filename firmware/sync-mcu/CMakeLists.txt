@@ -11,7 +11,7 @@ project(sync_mcu C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 pico_sdk_init()
 
-add_executable(sync_mcu src/main.c src/lsm6dsox.c)
+add_executable(sync_mcu src/main.c src/lsm6dsox.c src/diagnose.c)
 target_compile_options(sync_mcu PRIVATE -Wall -Wextra)
 target_link_libraries(sync_mcu pico_stdlib hardware_spi)
 # USB only: the UART would claim GPIO1, which is the IMU's chip select.

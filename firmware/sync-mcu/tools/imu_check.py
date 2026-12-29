@@ -8,8 +8,19 @@ import time
 FRAME_IMU, FRAME_INFO = 1, 2
 STATES = {
     0: "OK",
-    1: "SENSOR NOT FOUND: check VIN, GND, CS, SCL, SDA and DO",
+    1: "SENSOR NOT FOUND",
     2: "INT1 SILENT: check the INT1 -> D1 wire",
+}
+
+
+FAULTS = {
+    1: "CS wire not connected (sensor CS -> XIAO D7)",
+    2: "SCL wire not connected (sensor SCL -> XIAO D8)",
+    3: "SDA wire not connected (sensor SDA -> XIAO D10)",
+    4: "DO wire not connected (sensor DO -> XIAO D9)",
+    5: "SDA and DO are swapped",
+    6: "the data wires are in the wrong order",
+    7: "wires connected but no valid answer",
 }
 
 
@@ -55,7 +66,7 @@ def decode_imu(p):
 
 
 def decode_info(p):
-    keys = ("fw", "state", "who", "_", "odr", "gyro_udps", "accel_ug", "samples", "polled")
+    keys = ("fw", "state", "who", "fault", "odr", "gyro_udps", "accel_ug", "samples", "polled")
     return dict(zip(keys, struct.unpack("<4BH4I", p)))
 
 
@@ -96,6 +107,8 @@ def main():
                 print("no data yet...")
                 continue
             line = f"{STATES.get(info['state'], info['state'])}  id=0x{info['who']:02X}"
+            if info["state"] == 1 and info["fault"]:
+                line += f"  fault {info['fault']}: {FAULTS.get(info['fault'], 'unknown')}"
             if len(samples) > 1:
                 dt = [b["t_us"] - a["t_us"] for a, b in zip(samples, samples[1:])]
                 hz = 1e6 * len(dt) / max(1, sum(dt))

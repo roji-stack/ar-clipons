@@ -33,8 +33,14 @@ The XIAO also has a separate red power light that is always on, and the sensor h
 | Status LED | Meaning |
 |---|---|
 | Green, blinking | Working |
-| Solid red | Nothing on DO: check the DO wire and the sensor's power. It retries every second |
-| Flickering red | DO is connected but the sensor gives no valid answer: check CS, SCL and SDA |
+| Red blinks, then a pause | The sensor can't be read: count the blinks. It rechecks every second |
+| 1 blink | CS → D7 not connected |
+| 2 blinks | SCL → D8 not connected |
+| 3 blinks | SDA → D10 not connected |
+| 4 blinks | DO → D9 not connected |
+| 5 blinks | SDA and DO are swapped |
+| 6 blinks | The data wires are in some other wrong order |
+| 7 blinks | All four are connected but the sensor doesn't answer correctly |
 | Blue | Sensor works but INT1 is silent: check D1. Runs at about 50 Hz meanwhile |
 
 `python3 tools/imu_check.py` (needs `pip install pyserial`) prints live readings on a computer.

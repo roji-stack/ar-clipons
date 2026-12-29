@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#define FW_VERSION 2
+#define FW_VERSION 3
 
 #define FRAME_SYNC0 0xA5
 #define FRAME_SYNC1 0x5A
@@ -31,7 +31,7 @@ typedef struct __attribute__((packed)) {
     uint8_t fw_version;
     uint8_t state;           // STATE_*
     uint8_t who_am_i;        // as read; 0x6C is an LSM6DSOX
-    uint8_t reserved;
+    uint8_t fault;           // FAULT_* from diagnose.h while state is STATE_NO_IMU
     uint16_t odr_hz;         // nominal
     uint32_t gyro_udps_lsb;  // micro-degrees/s per LSB
     uint32_t accel_ug_lsb;   // micro-g per LSB

@@ -27,6 +27,8 @@ Results for each success criterion go here as they are measured.
 | 2026-12-28 | 2 | Firmware on the real XIAO RP2040, no sensor connected | Boots and shows red (sensor not found), as expected |
 | 2026-12-29 | 2 | Firmware v1 with the sensor wired | Fails: sensor has power, XIAO shows red. Firmware bug found: CS was high for only 56 ns between transfers, too short for the breakout's 10 k pull-up (reproduced in the emulator). Wiring not yet ruled out |
 | 2026-12-29 | 2 | Firmware v2 (5 us CS gap, 500 kHz SPI) in the emulator with slow CS | Pass; not yet run on hardware |
+| 2026-12-29 | 2 | Firmware v2 on hardware | Red flickers: D9 sees a signal but the sensor gives no valid answer. Suspect SDA/DO swapped |
+| 2026-12-29 | 2 | Firmware v3 (red blink count names the bad wire) in the emulator | Pass: all 7 fault codes and the normal cases; not yet run on hardware |
 
 ### Forcing 3840x1080 on the glasses
 In 3D mode the glasses offer 3840x1080 @ 60 Hz, but Android defaults to 640x480. The display ID changes on every
