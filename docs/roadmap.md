@@ -44,6 +44,15 @@ reconnect (including a 2D/3D switch), so look it up each time in `dumpsys displa
 The Stage 1 app does this by itself: first through its window, then through this command via Shizuku. The Shizuku
 request may stay saved for the glasses; the clear command above undoes it.
 
+### Stage 5 fit checks (before taking the glasses apart)
+- Eye relief: RayNeo over the prescription glasses, test pattern on. Are all four corners visible to each eye? Slide the RayNeo
+  forward until a corner disappears and measure the gap between the two pairs.
+- Weight: whole glasses on a kitchen scale; the camera board and tracker boards when available.
+- Prescription frame: total width, lens width and height, bridge width, rim thickness, whether a magnet sticks to it.
+- Teardown of the Air 4 Pro (Chinese, only read as search excerpts): https://www.52audio.com/archives/285782.html (video:
+  https://www.52audio.com/archives/288644.html). The nose pads unscrew, then the front light-blocking plate comes off. A flex cable runs
+  through the hinge from the main board in the frame to a circuit board in the temple, so the temples can't simply be cut off.
+
 ### Stage 2 checks (to measure)
 The phone has one USB-C port, so until the Stage 4 hub exists the tracker and the glasses can't both be plugged in.
 Test the tracker with windows on the phone screen.

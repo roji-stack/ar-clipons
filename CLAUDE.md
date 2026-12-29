@@ -71,7 +71,8 @@ low-cost, magnetic clip-on AR glasses prototype.
 - **Stage 4 hub (decided Dec 29):** use a ready-made AR glasses adapter with separate USB data ports instead of the hand-wired
   hub board + USB-C breakouts; 2-3 cables to the head are fine for the prototype. Chosen: **Eazedream AR glasses hub,
   version C** (AliExpress 1005008516358626, CA$25.79 + tax, USB-C video + PD + USB-A 2.0), plus an ordinary USB hub Ryan owns on the USB-A
-  port for camera + XIAO. Not bought yet; USB data on the Pixel and 3840x1080 are unconfirmed. Backup: Guermok 5-in-1 (~CA$58-63).
+  port for camera + XIAO. Ryan is ordering it (Dec 29); a reviewer uses it with a
+  Samsung phone, glasses and a mouse. Unconfirmed: 3840x1080, the camera's bandwidth. Backup: Guermok 5-in-1 (~CA$58-63).
   RayNeo's own adapter has no usable data port.
 - **Cloud dev environment:** the `ar-clipons` environment allows dl.google.com, and its setup script installs
   the Android SDK to /opt/android-sdk and writes `app/local.properties`. Debug APKs built in the cloud are signed
